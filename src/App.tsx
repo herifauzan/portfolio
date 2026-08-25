@@ -1,0 +1,149 @@
+import React, { useState, useEffect } from 'react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { SkillsSection } from './components/SkillsSection';
+import { CostEngineeringCalculator } from './components/CostEngineeringCalculator';
+import { CertificationsPublications } from './components/CertificationsPublications';
+import { ContactSection } from './components/ContactSection';
+import { ResumePreviewModal } from './components/ResumePreviewModal';
+import { Footer } from './components/Footer';
+import { ReadingProgressBar } from './components/ReadingProgressBar';
+import { BackToTopFloatingButton } from './components/BackToTopFloatingButton';
+import { PortfolioAIChatbot } from './components/PortfolioAIChatbot';
+import { useDocumentMetadata } from './hooks/useDocumentMetadata';
+import { Language, ThemeMode } from './types';
+
+export default function App() {
+  const [lang, setLang] = useState<Language>('id');
+  const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [activeSection, setActiveSection] = useState<string>('tentang');
+  const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
+
+  // Dynamically update document title, description, OG meta tags, and accessibility announcer
+  useDocumentMetadata(activeSection, lang);
+
+  // Sync dark class on root document
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    }
+  }, [theme]);
+
+  // Observer to track active section for nav highlighting
+  useEffect(() => {
+    const sections = ['tentang', 'proyek', 'pengalaman', 'keahlian', 'finops-calculator', 'sertifikasi', 'kontak'];
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop - 120;
+          const height = el.offsetHeight;
+          if (scrollY >= top && scrollY < top + height) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      const topOffset = 80;
+      const elementPosition = el.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  return (
+    <div
+      className={`min-h-screen transition-colors duration-300 ${
+        theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-white text-slate-900'
+      }`}
+    >
+      {/* Top Reading Progress Bar */}
+      <ReadingProgressBar theme={theme} />
+
+      {/* Sticky Navigation Bar */}
+      <Navbar
+        lang={lang}
+        setLang={setLang}
+        theme={theme}
+        setTheme={setTheme}
+        activeSection={activeSection}
+        onOpenResume={() => setIsResumeOpen(true)}
+      />
+
+      {/* Main Content Area */}
+      <main>
+        {/* 1. Hero & Executive Summary */}
+        <Hero
+          lang={lang}
+          theme={theme}
+          onExploreProjects={() => scrollToSection('proyek')}
+          onOpenContact={() => scrollToSection('kontak')}
+        />
+
+        {/* 2. Featured Projects & Architecture Case Studies */}
+        <ProjectsSection lang={lang} theme={theme} />
+
+        {/* 3. Professional Work Experience & Career Timeline */}
+        <ExperienceSection lang={lang} theme={theme} />
+
+        {/* 4. Technical Skills & Languages Grid */}
+        <SkillsSection lang={lang} theme={theme} />
+
+        {/* 5. FinOps & Cloud Cost Optimization Estimator Tool */}
+        <CostEngineeringCalculator
+          lang={lang}
+          theme={theme}
+          onContactClick={() => scrollToSection('kontak')}
+        />
+
+        {/* 6. Certifications, Publications & Education Background */}
+        <CertificationsPublications lang={lang} theme={theme} />
+
+        {/* 7. Contact & Consultation Inquiry */}
+        <ContactSection lang={lang} theme={theme} />
+      </main>
+
+      {/* Footer */}
+      <Footer lang={lang} theme={theme} />
+
+      {/* Floating Back to Top Action Button */}
+      <BackToTopFloatingButton lang={lang} theme={theme} />
+
+      {/* Interactive AI Portfolio Chatbot (Gemini 3.7 Flash + Full Knowledge Base) */}
+      <PortfolioAIChatbot
+        lang={lang}
+        theme={theme}
+        onNavigateToSection={scrollToSection}
+        onOpenResumeModal={() => setIsResumeOpen(true)}
+      />
+
+      {/* Full Resume / CV Modal */}
+      <ResumePreviewModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+        lang={lang}
+        theme={theme}
+      />
+    </div>
+  );
+}
