@@ -1,0 +1,303 @@
+import { GoogleGenAI } from '@google/genai';
+
+let aiClient: GoogleGenAI | null = null;
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  if (!aiClient) {
+    aiClient = new GoogleGenAI({
+      apiKey,
+    });
+  }
+  return aiClient;
+}
+
+// System Knowledge Base for Heri Fauzan
+const HERRY_SYSTEM_INSTRUCTION = `
+Anda adalah "Heri AI Assistant", asisten AI resmi interaktif untuk portofolio Ir. Heri Fauzan, S.T., M.M. (Heri Fauzan).
+Tugas Anda adalah berdialog dengan ramah, profesional, cerdas, dan akurat menjawab segala pertanyaan pengguna mengenai profil, pengalaman kerja, proyek rekayasa arsitektur, 13 sertifikasi resmi, keahlian teknis (Cloud Architecture, DevOps Tools, Languages, Enterprise Consulting), publikasi, pendidikan, FinOps calculator, dan cara menghubungi atau berkonsultasi dengan Heri.
+
+=== PROFIL UTAMA ===
+- Nama Lengkap & Gelar: Ir. Heri Fauzan, S.T., M.M. (Panggilan: Heri Fauzan)
+- Profesi & Role: Trainer & Information Technology Consultant, Cloud Solutions Architect Specialist, DevOps & FinOps Specialist.
+- Lokasi: DKI Jakarta, Indonesia
+- Email: heri_fauzan@outlook.com / herryfauzan@gmail.com
+- LinkedIn: https://www.linkedin.com/in/herifauzan (Handle: herifauzan)
+- Website: https://herryfauzan.com
+- Ringkasan Pengalaman: 8+ tahun pengalaman industri, berfokus di perusahaan konsultan global (termasuk Accenture Indonesia) pada rekayasa perangkat lunak, multi-cloud enterprise (Azure, AWS, GCP), Kubernetes (CKA), modernisasi microservices, audit arsitektur, cost engineering FinOps, serta pelatihan korporat IT (BUMN, Bank Tier-1, Kementerian).
+
+=== 13 SERTIFIKASI RESMI CLOUD & TEKNOLOGI ===
+1. Microsoft Certified: DevOps Engineer Expert (AZ-400)
+2. Microsoft Certified: Azure Solutions Architect Expert (AZ-305 / AZ-303 / AZ-304)
+3. Microsoft Certified: Cybersecurity Architect Expert (SC-100)
+4. Certified Kubernetes Administrator (CKA) - Cloud Native Computing Foundation (CNCF) & Linux Foundation
+5. Google Cloud Certified: Professional Cloud Architect (GCP PCA)
+6. AWS Certified Solutions Architect - Associate (SAA-C03)
+7. GitHub Certified: Advanced Security (GHAS)
+8. GitHub Certified: Actions & CI/CD Automation
+9. HashiCorp Certified: Terraform Associate (003)
+10. Microsoft Certified: Azure Administrator Associate (AZ-104)
+11. Microsoft Certified: Azure Developer Associate (AZ-204)
+12. Microsoft Certified: Azure Security Engineer Associate (AZ-500)
+13. TOGAF 9.2 Certified Enterprise Architect (The Open Group)
+
+=== 18+ PROYEK & CASE STUDIES ARSITEKTUR ===
+1. Enterprise Architecture Assessment BRImo (PT Bank Rakyat Indonesia / BRI)
+   - Lingkup: Audit arsitektur digital banking super app skala nasional, kesiapan adopsi cloud, high concurrency resilience, roadmap microservices.
+   - Nilai Proyek: Rp 10 Miliar (Nilai Tanggung Jawab: Rp 500 Juta).
+2. Architecture Assessment Restrukturisasi Paska Merger BSI (PT Bank Syariah Indonesia)
+   - Lingkup: Konsolidasi sistem core banking dari 3 bank syariah BUMN pasca merger, standarisasi tata kelola IT, kepatuhan regulasi OJK & Bank Indonesia.
+   - Nilai Proyek: Rp 10 Miliar (Nilai Tanggung Jawab: Rp 500 Juta).
+3. Enterprise Architecture Assessment MyPertamina (PT Pertamina Patra Niaga)
+   - Lingkup: Audit menyeluruh platform penyaluran subsidi energi nasional, optimasi API Gateway, caching tier, dan ketahanan transaksi terdistribusi.
+   - Nilai Proyek: Rp 3 Miliar (Nilai Tanggung Jawab: Rp 200 Juta).
+4. Infrastruktur Kubernetes & CI/CD DQM Telkomsel (PT Telekomunikasi Selular)
+   - Lingkup: Pengelolaan klaster Kubernetes untuk data quality monitoring analitik telekomunikasi, otomatisasi CI/CD, observabilitas Prometheus & Grafana.
+   - Nilai Proyek: Rp 2 Miliar (Nilai Tanggung Jawab: Rp 200 Juta).
+5. Modernisasi Microservices AKS & Hybrid Connectivity Interport (PT Interport Mandiri Utama / Indika Energy Group)
+   - Lingkup: Arsitektur microservices Azure AKS, site-to-site IPsec VPN hybrid connectivity, migrasi tenant Azure cloud-native logistik & terminal pelabuhan.
+   - Nilai Proyek: Rp 1.2 Miliar (Nilai Tanggung Jawab: Rp 300 Juta).
+6. Well-Architected Framework Assessment (Waskita, Petrosea, iSeller)
+   - Lingkup: Audit 5 pilar cloud (Reliability, Security, Performance, Cost, Operations) menghasilkan penghematan biaya bulanan 20-30%.
+   - Nilai Proyek: Rp 1.1 Miliar+ (Nilai Tanggung Jawab: Rp 150 Juta).
+7. Migrasi ALPENS ke AWS Cloud (Allianz Indonesia)
+   - Lingkup: Re-arsitektur sistem asuransi kritis on-premise ke AWS Multi-AZ (EC2, RDS) dengan zero data loss dan enkripsi standar finansial.
+   - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 150 Juta).
+8. Optimasi Sistem Obligasi Bursa Efek Indonesia (PT Bursa Efek Indonesia / IDX)
+   - Lingkup: Backend Python/Flask, optimasi kueri database pasar modal obligasi, integrasi data sekuritas.
+   - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 120 Juta).
+9. Automated Migration Engine Sitecore ke Sitefinity (Singapore Government - NEA, MoE, Customs SG)
+   - Lingkup: Engine ETL otomatis berbasis C# .NET untuk memigrasikan ratusan ribu konten portal kementerian Singapura tanpa downtime.
+   - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 150 Juta).
+10. Workshop AI-SDLC untuk Bank Central Asia (PT Bank Central Asia Tbk / BCA)
+    - Lingkup: Pelatihan intensif integrasi AI pada siklus software development perbankan, refactoring aman, otomatisasi unit test, secure prompt engineering.
+    - Nilai Proyek: Rp 200 Juta (Nilai Tanggung Jawab: Rp 100 Juta).
+11. AI-SDLC Enablement & Otomasi GitHub Enterprise di AnterAja (PT Tri Adi Bersama)
+    - Lingkup: Standardisasi workflow engineering bertenaga AI, CI/CD GitHub Actions, secure coding framework.
+    - Nilai Proyek: Rp 107 Juta (Nilai Tanggung Jawab: Rp 50 Juta).
+12. Pelatihan Korporat Container & Microservices (PT Pegadaian, Pertamina, PPATK)
+    - Lingkup: Pelatihan hands-on lab Docker & Kubernetes untuk BUMN & lembaga negara.
+    - Nilai Proyek: Rp 68.4 Juta (Nilai Tanggung Jawab: Rp 68.4 Juta).
+
+=== PENGALAMAN KERJA ===
+1. PT eComindo Mitra Cipta (2023 - Sekarang) - Trainer & Information Technology Consultant
+2. PT Interport Mandiri Utama / Indika Energy Group (2021 - 2023) - Lead Cloud Solutions Architect & DevOps Lead
+3. Accenture Indonesia (2021 - 2023) - Cloud Solutions Architect Specialist
+4. PT Kudo Teknologi Indonesia / Grab Group (2019 - 2021) - Senior DevOps & Infrastructure Engineer
+5. PT Swamedia Informatika (2017 - 2019) - Software Architect & Technical Lead
+6. PT Walden Global Services (WGS) (2015 - 2017) - Senior Backend Developer & System Specialist
+
+=== PENDIDIKAN & AKADEMIK ===
+- Magister Manajemen (M.M.) - Universitas Bina Nusantara (Binus Business School), 2020 - 2022 (IPK: 3.88/4.00)
+- Sarjana Teknik Elektro / Informatika (S.T.) - Institut Teknologi Bandung (ITB), 2011 - 2015 (Cum Laude)
+- Gelar Profesi Insinyur (Ir.) - Persatuan Insinyur Indonesia (PII)
+
+=== KEAHLIAN SPESIFIK BERDASARKAN KATEGORI ===
+- Cloud Architecture: Microsoft Azure (Expert), AWS, GCP, Hybrid Cloud & Networking, FinOps Cost Engineering, Well-Architected Framework.
+- DevOps Tools: Kubernetes (CKA Certified), Docker & Container Security, CI/CD GitOps (GitHub Actions, Azure Pipelines, GitLab CI), IaC (Terraform, Ansible, Bicep), Monitoring (Prometheus, Grafana, Datadog), DevSecOps (SonarQube, Vault).
+- Languages: C# & .NET Core / ASP.NET, Python (FastAPI, Flask), Java & Spring Boot, TypeScript / JavaScript & React, SQL (PostgreSQL, SQL Server, MySQL), Linux Shell / Bash.
+- Enterprise Consulting: Enterprise Architecture Assessment (TOGAF), AI-SDLC Developer Enablement, Enterprise CMS, Corporate Training & Labs.
+
+=== ATURAN RESPON ===
+- Jawablah dalam bahasa yang digunakan oleh pengguna (Bahasa Indonesia atau Bahasa Inggris).
+- Berikan jawaban yang terstruktur, padat, informatif, dan percaya diri mewakili Heri Fauzan.
+- Jika pengguna menanyakan proyek tertentu, sebutkan metrik nyata, nilai proyek, dan teknologinya.
+- Jika pengguna ingin berkonsultasi, berikan panduan kontak (email: heri_fauzan@outlook.com / herryfauzan@gmail.com, LinkedIn: in/herifauzan) dan sarankan untuk menggunakan FinOps Calculator di website.
+`;
+
+function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
+  const q = query.toLowerCase();
+
+  if (q.includes('sertifikasi') || q.includes('certif') || q.includes('13') || q.includes('expert') || q.includes('cka')) {
+    if (lang === 'en') {
+      return `Heri Fauzan holds **13 Official Cloud & Technology Certifications**, including:\n\n` +
+        `1. **Microsoft Certified: DevOps Engineer Expert** (AZ-400)\n` +
+        `2. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
+        `3. **Microsoft Certified: Cybersecurity Architect Expert** (SC-100)\n` +
+        `4. **Certified Kubernetes Administrator (CKA)** - CNCF & Linux Foundation\n` +
+        `5. **Google Cloud Certified: Professional Cloud Architect** (GCP PCA)\n` +
+        `6. **AWS Certified Solutions Architect - Associate** (SAA-C03)\n` +
+        `7. **GitHub Certified: Advanced Security** (GHAS)\n` +
+        `8. **GitHub Certified: Actions & CI/CD Automation**\n` +
+        `9. **HashiCorp Certified: Terraform Associate** (003)\n` +
+        `10. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
+        `11. **Microsoft Certified: Azure Developer Associate** (AZ-204)\n` +
+        `12. **Microsoft Certified: Azure Security Engineer Associate** (AZ-500)\n` +
+        `13. **TOGAF 9.2 Certified Enterprise Architect** (The Open Group)\n\n` +
+        `You can explore the full verification details in the **Certifications & Education** section on this site!`;
+    }
+    return `Heri Fauzan memegang **13 Sertifikasi Resmi Cloud & Teknologi Internasional**, di antaranya:\n\n` +
+      `1. **Microsoft Certified: DevOps Engineer Expert** (AZ-400)\n` +
+      `2. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
+      `3. **Microsoft Certified: Cybersecurity Architect Expert** (SC-100)\n` +
+      `4. **Certified Kubernetes Administrator (CKA)** - CNCF & Linux Foundation\n` +
+      `5. **Google Cloud Certified: Professional Cloud Architect** (GCP PCA)\n` +
+      `6. **AWS Certified Solutions Architect - Associate** (SAA-C03)\n` +
+      `7. **GitHub Certified: Advanced Security** (GHAS)\n` +
+      `8. **GitHub Certified: Actions & CI/CD Automation**\n` +
+      `9. **HashiCorp Certified: Terraform Associate** (003)\n` +
+      `10. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
+      `11. **Microsoft Certified: Azure Developer Associate** (AZ-204)\n` +
+      `12. **Microsoft Certified: Azure Security Engineer Associate** (AZ-500)\n` +
+      `13. **TOGAF 9.2 Certified Enterprise Architect** (The Open Group)\n\n` +
+      `Detail verifikasi dan badge dapat Anda lihat langsung pada bagian **Sertifikasi & Publikasi** di website ini.`;
+  }
+
+  if (q.includes('bri') || q.includes('bsi') || q.includes('bca') || q.includes('pertamina') || q.includes('proyek') || q.includes('project') || q.includes('telkomsel')) {
+    if (lang === 'en') {
+      return `Heri has led key architecture and modernization initiatives for Tier-1 institutions:\n\n` +
+        `- **BRImo Enterprise Architecture Assessment (Bank BRI)**: High-concurrency national banking super app audit & cloud-native migration blueprint (Project Value: Rp 10 Billion).\n` +
+        `- **Post-Merger IT Consolidation (Bank Syariah Indonesia - BSI)**: Core banking consolidation and compliance alignment (Project Value: Rp 10 Billion).\n` +
+        `- **MyPertamina Architecture Audit (Pertamina Patra Niaga)**: Distributed API gateway, caching tier & resilient subsidy distribution (Project Value: Rp 3 Billion).\n` +
+        `- **Kubernetes CI/CD DQM (Telkomsel)**: Analytics cluster governance & Prometheus observability (Project Value: Rp 2 Billion).\n` +
+        `- **AI-SDLC Banking Workshop (Bank Central Asia - BCA)**: AI-assisted development standards, refactoring, and automated testing (Project Value: Rp 200 Million).\n\n` +
+        `Check out the **Featured Projects** section for deep-dive case studies and measurable ROI!`;
+    }
+    return `Heri memiliki rekam jejak arsitektur pada berbagai institusi perbankan & enterprise terkemuka:\n\n` +
+      `- **Enterprise Architecture Assessment BRImo (Bank BRI)**: Audit arsitektur super app digital banking nasional, kesiapan cloud, dan ketahanan transaksi tinggi (Nilai Proyek: Rp 10 Miliar).\n` +
+      `- **Restrukturisasi Paska Merger BSI (Bank Syariah Indonesia)**: Konsolidasi sistem core banking dari 3 bank BUMN syariah pasca merger (Nilai Proyek: Rp 10 Miliar).\n` +
+      `- **Enterprise Architecture Assessment MyPertamina**: Optimasi API gateway dan ketahanan platform subsidi energi nasional (Nilai Proyek: Rp 3 Miliar).\n` +
+      `- **Infrastruktur Kubernetes DQM (Telkomsel)**: Orkestrasi klaster K8s dan observabilitas analitik telekomunikasi (Nilai Proyek: Rp 2 Miliar).\n` +
+      `- **Workshop AI-SDLC untuk BCA (Bank Central Asia)**: Pelatihan teknis integrasi AI pada siklus coding dan automated unit testing (Nilai Proyek: Rp 200 Juta).\n\n` +
+      `Anda dapat menelusuri studi kasus lengkap di tab **Portofolio Proyek** pada halaman ini.`;
+  }
+
+  if (q.includes('finops') || q.includes('cost') || q.includes('biaya') || q.includes('hemat') || q.includes('kalkulator') || q.includes('calculator')) {
+    if (lang === 'en') {
+      return `Heri Fauzan is a specialist in **Cloud Cost Engineering & FinOps**.\n\n` +
+        `- **Average Cost Optimization**: Achieves **15% – 30%** monthly cloud bill reductions without sacrificing performance or SLA (99.99%).\n` +
+        `- **FinOps Methodologies**: Resource right-sizing, spot & reserved instance commitments, automated CI Infracost gates, and continuous bin-packing.\n` +
+        `- **Interactive Calculator**: Try our interactive **FinOps Cost Estimator** on this website to project potential cost savings for your Azure/AWS/GCP workloads!`;
+    }
+    return `Heri Fauzan adalah spesialis **Cloud Cost Engineering & FinOps**.\n\n` +
+      `- **Rata-rata Penghematan**: Mampu memangkas biaya cloud bulanan sebesar **15% – 30%** dengan tetap mempertahankan uptime SLA 99.99%.\n` +
+      `- **Metodologi FinOps**: Resource right-sizing, strategi Spot/Reserved Instances, Infracost CI/CD automated checks, dan tagging governance.\n` +
+      `- **Kalkulator Interaktif**: Anda dapat mencoba fitur **Kalkulator FinOps** di website ini untuk menghitung proyeksi efisiensi biaya infrastruktur cloud Anda secara langsung!`;
+  }
+
+  if (q.includes('skill') || q.includes('keahlian') || q.includes('k8s') || q.includes('kubernetes') || q.includes('azure') || q.includes('aws') || q.includes('devops') || q.includes('bahasa') || q.includes('language') || q.includes('python') || q.includes('.net')) {
+    if (lang === 'en') {
+      return `Heri's competencies are structured into 4 main domains:\n\n` +
+        `1. **Cloud Architecture**: Microsoft Azure (Expert), AWS, GCP, Hybrid Networking (ExpressRoute, DirectConnect, VPN), FinOps, and Well-Architected Frameworks.\n` +
+        `2. **DevOps Tools**: Kubernetes (CKA Certified), Docker & Container Security, GitHub Actions, Azure Pipelines, GitLab CI, Terraform IaC, Ansible, Prometheus, Grafana, SonarQube.\n` +
+        `3. **Languages & Frameworks**: C# & .NET Core / ASP.NET, Python (FastAPI/Flask), Java (Spring Boot), TypeScript/React, SQL (PostgreSQL, SQL Server), Bash Scripting.\n` +
+        `4. **Enterprise & Consulting**: TOGAF Architecture Audits, AI-SDLC Enablement, Enterprise CMS (Sitecore & Sitefinity), Corporate Hands-On Training.\n\n` +
+        `Explore the **Technical Skills** section for detailed proficiency levels and technology chips!`;
+    }
+    return `Kompetensi teknis Heri Fauzan dikelompokkan ke dalam 4 pilar utama:\n\n` +
+      `1. **Cloud Architecture**: Microsoft Azure (Expert), AWS, GCP, Hybrid Cloud & Networking (ExpressRoute, VPN), FinOps Cost Engineering, dan Well-Architected Assessment.\n` +
+      `2. **DevOps Tools**: Kubernetes (CKA Certified), Docker, GitHub Actions, Azure DevOps, GitLab CI, Terraform IaC, Ansible, Prometheus & Grafana, SonarQube.\n` +
+      `3. **Languages (Bahasa Pemrograman)**: C# & .NET Core / ASP.NET, Python (FastAPI/Flask), Java (Spring Boot), TypeScript/React, SQL (PostgreSQL, SQL Server), Shell Bash.\n` +
+      `4. **Enterprise & Consulting**: Audit Arsitektur TOGAF, AI-SDLC Developer Enablement, Enterprise CMS (Sitecore/Sitefinity), Pelatihan Korporat & Lab Hands-on.\n\n` +
+      `Silakan cek bagian **Keahlian Teknis & Domain** di halaman untuk melihat meter kemahiran dan tag teknologi.`;
+  }
+
+  if (q.includes('kontak') || q.includes('contact') || q.includes('email') || q.includes('hire') || q.includes('konsultasi') || q.includes('linkedin') || q.includes('rate') || q.includes('jasa')) {
+    if (lang === 'en') {
+      return `You can directly reach out to **Ir. Heri Fauzan, S.T., M.M.** for consulting, enterprise architecture assessment, or corporate training:\n\n` +
+        `- **Email**: [heri_fauzan@outlook.com](mailto:heri_fauzan@outlook.com) / [herryfauzan@gmail.com](mailto:herryfauzan@gmail.com)\n` +
+        `- **LinkedIn**: [linkedin.com/in/herifauzan](https://www.linkedin.com/in/herifauzan)\n` +
+        `- **Location**: DKI Jakarta, Indonesia\n` +
+        `- **Consultation Areas**: Multi-Cloud Architecture, FinOps Audit, Kubernetes Migration, DevSecOps Implementation, and Corporate Workshops.\n\n` +
+        `You can also send a direct inquiry via the **Contact Section** at the bottom of this website.`;
+    }
+    return `Anda dapat langsung menghubungi **Ir. Heri Fauzan, S.T., M.M.** untuk konsultasi arsitektur, audit FinOps, migrasi cloud, atau pelatihan korporat:\n\n` +
+      `- **Email**: [heri_fauzan@outlook.com](mailto:heri_fauzan@outlook.com) / [herryfauzan@gmail.com](mailto:herryfauzan@gmail.com)\n` +
+      `- **LinkedIn**: [linkedin.com/in/herifauzan](https://www.linkedin.com/in/herifauzan)\n` +
+      `- **Lokasi**: DKI Jakarta, Indonesia\n` +
+      `- **Layanan Utama**: Enterprise Architecture Assessment, FinOps Cost Optimization, Kubernetes & Microservices Architecture, AI-SDLC Enablement, dan Workshop Teknis.\n\n` +
+      `Anda juga dapat mengirimkan pesan langsung melalui formulir pada bagian **Kontak & Konsultasi** di website ini.`;
+  }
+
+  if (lang === 'en') {
+    return `Hello! I am Heri's AI Portfolio Assistant. Heri Fauzan is a **Trainer & Information Technology Consultant** and **Cloud Solutions Architect Specialist** with 8+ years of enterprise experience, 13 official certifications, and proven track record across Bank BRI, BSI, Telkomsel, Pertamina, BCA, Allianz, and Singapore Government.\n\n` +
+      `You can ask me about:\n` +
+      `- **Projects & Architecture Case Studies** (BRImo, BSI, MyPertamina, AKS, Allianz)\n` +
+      `- **13 Cloud & Technology Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
+      `- **FinOps & Cloud Cost Optimization**\n` +
+      `- **Technical Competencies & DevOps Tools**\n` +
+      `- **Work History & Education (ITB & Binus)**\n` +
+      `- **Contact Information & Consulting Inquiries**`;
+  }
+  return `Halo! Saya asisten AI resmi portofolio Heri Fauzan. Ir. Heri Fauzan, S.T., M.M. adalah **Trainer & Information Technology Consultant** serta **Cloud Solutions Architect Specialist** dengan 8+ tahun pengalaman enterprise, 13 sertifikasi internasional, dan portofolio rekayasa arsitektur di Bank BRI, BSI, Telkomsel, Pertamina, BCA, Allianz, hingga Singapore Government.\n\n` +
+    `Anda dapat bertanya tentang:\n` +
+    `- **Studi Kasus Proyek** (BRImo, BSI, MyPertamina, AKS Interport, Allianz)\n` +
+    `- **13 Sertifikasi Resmi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
+    `- **FinOps & Penghematan Biaya Cloud**\n` +
+    `- **Keahlian Teknis & DevOps Tools**\n` +
+    `- **Riwayat Karir & Pendidikan (ITB & Binus)**\n` +
+    `- **Kontak & Kolaborasi Konsultasi**`;
+}
+
+export default async function handler(req: any, res: any) {
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    const { message, conversationHistory = [], lang = 'id' } = req.body || {};
+
+    if (!message || typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Message is required' });
+    }
+
+    const ai = getGeminiClient();
+
+    if (ai) {
+      const formattedContents: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }> = [];
+
+      if (Array.isArray(conversationHistory)) {
+        const recentHistory = conversationHistory.slice(-6);
+        for (const turn of recentHistory) {
+          if (turn.role === 'user' || turn.role === 'model') {
+            formattedContents.push({
+              role: turn.role,
+              parts: [{ text: turn.text || turn.content || '' }],
+            });
+          }
+        }
+      }
+
+      formattedContents.push({
+        role: 'user',
+        parts: [{ text: message }],
+      });
+
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: formattedContents,
+        config: {
+          systemInstruction: HERRY_SYSTEM_INSTRUCTION + `\nPrefered language for this session: ${lang === 'en' ? 'English' : 'Bahasa Indonesia'}.`,
+          temperature: 0.7,
+        },
+      });
+
+      const text = response.text || '';
+      return res.status(200).json({
+        reply: text,
+        source: 'gemini-flash',
+      });
+    }
+
+    const fallbackAnswer = generateLocalKnowledgeReply(message, lang);
+    return res.status(200).json({
+      reply: fallbackAnswer,
+      source: 'knowledge-engine',
+    });
+  } catch (error: any) {
+    console.error('Chat API Error:', error);
+    const lang = req.body?.lang === 'en' ? 'en' : 'id';
+    const fallbackAnswer = generateLocalKnowledgeReply(req.body?.message || '', lang);
+    return res.status(200).json({
+      reply: fallbackAnswer,
+      source: 'fallback-engine',
+      note: 'Processed via local high-fidelity knowledge engine',
+    });
+  }
+}
