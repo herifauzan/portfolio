@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -175,7 +176,7 @@ app.post('/api/chat', async (req, res) => {
       });
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.7-flash',
+        model: 'gemini-2.5-flash',
         contents: formattedContents,
         config: {
           systemInstruction: HERRY_SYSTEM_INSTRUCTION + `\nPrefered language for this session: ${lang === 'en' ? 'English' : 'Bahasa Indonesia'}.`,
@@ -186,7 +187,7 @@ app.post('/api/chat', async (req, res) => {
       const text = response.text || '';
       return res.json({
         reply: text,
-        source: 'gemini-3.7-flash',
+        source: 'gemini-2.5-flash',
       });
     }
 
