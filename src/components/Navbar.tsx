@@ -10,7 +10,9 @@ import {
   FileText,
   Send,
   Terminal,
-  Layers
+  Layers,
+  Search,
+  Command
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -20,6 +22,7 @@ interface NavbarProps {
   setTheme: (theme: ThemeMode) => void;
   activeSection: string;
   onOpenResume: () => void;
+  onOpenCommandPalette?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -28,7 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   theme,
   setTheme,
   activeSection,
-  onOpenResume
+  onOpenResume,
+  onOpenCommandPalette
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -80,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-20">
           {/* Brand Logo & Name */}
           <a
-            href="#hero"
+            href="#tentang"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -100,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className={`font-bold text-base tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
                   {personalInfo.shortName}
                 </span>
-                <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <span className="text-2xs font-semibold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                   Ir. S.T. M.M.
                 </span>
               </div>
@@ -135,8 +139,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Right Action Controls: Lang toggle, Theme toggle, Resume, Contact */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          {/* Right Action Controls: Search (Cmd+K), Lang, Theme, Resume, Contact */}
+          <div className="hidden sm:flex items-center gap-2">
+            {/* Command Palette Trigger */}
+            {onOpenCommandPalette && (
+              <button
+                onClick={onOpenCommandPalette}
+                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                  theme === 'dark'
+                    ? 'border-slate-800 bg-slate-900/60 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                    : 'border-slate-200 bg-slate-100 text-slate-600 hover:text-slate-900 hover:border-slate-300'
+                }`}
+                title="Search / Actions (Ctrl+K)"
+              >
+                <Search className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="hidden xl:inline">{lang === 'id' ? 'Cari...' : 'Search...'}</span>
+                <kbd className="text-2xs font-mono font-semibold px-1 py-0.2 rounded bg-slate-800/80 text-cyan-300 border border-slate-700">
+                  ⌘K
+                </kbd>
+              </button>
+            )}
+
             {/* Language Switcher */}
             <button
               id="lang-toggle-btn"
@@ -180,48 +203,39 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{lang === 'id' ? 'Ringkasan CV' : 'Quick CV'}</span>
             </button>
 
-            {/* Quick Contact CTA */}
+            {/* Direct Consultation Link */}
             <button
-              id="nav-contact-cta-btn"
+              id="contact-nav-btn"
               onClick={() => scrollTo('#kontak')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                theme === 'dark'
-                  ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/20'
-                  : 'bg-slate-900 hover:bg-slate-800 text-white shadow-sm'
-              }`}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>{lang === 'id' ? 'Hubungi' : 'Contact'}</span>
+              <span>{lang === 'id' ? 'Konsultasi' : 'Consult'}</span>
             </button>
           </div>
 
-          {/* Mobile Menu Trigger */}
-          <div className="flex sm:hidden items-center gap-2">
+          {/* Mobile Menu Button */}
+          <div className="flex items-center gap-2 lg:hidden">
+            {onOpenCommandPalette && (
+              <button
+                onClick={onOpenCommandPalette}
+                className={`p-2 rounded-lg border ${
+                  theme === 'dark' ? 'border-slate-800 text-cyan-400' : 'border-slate-200 text-cyan-600'
+                }`}
+                title="Search"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            )}
             <button
-              id="mobile-lang-toggle"
-              onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
-              className={`p-2 rounded-lg text-xs font-bold border ${
-                theme === 'dark' ? 'border-slate-800 bg-slate-900 text-cyan-400' : 'border-slate-200 bg-slate-100 text-slate-800'
-              }`}
-            >
-              {lang.toUpperCase()}
-            </button>
-            <button
-              id="mobile-theme-toggle"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className={`p-2 rounded-lg border ${
-                theme === 'dark' ? 'border-slate-800 bg-slate-900 text-amber-400' : 'border-slate-200 bg-slate-100 text-slate-700'
-              }`}
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
-              id="mobile-menu-btn"
+              id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 rounded-lg border ${
-                theme === 'dark' ? 'border-slate-800 bg-slate-900 text-slate-200' : 'border-slate-200 bg-slate-100 text-slate-700'
+              className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                theme === 'dark'
+                  ? 'border-slate-800 bg-slate-900 text-slate-200'
+                  : 'border-slate-200 bg-white text-slate-700'
               }`}
-              aria-label="Toggle menu"
+              aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -229,53 +243,70 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div
-          id="mobile-menu-drawer"
-          className={`sm:hidden border-b px-4 pt-3 pb-6 space-y-2 ${
+          id="mobile-dropdown-menu"
+          className={`lg:hidden px-4 pt-2 pb-6 border-b backdrop-blur-xl transition-all ${
             theme === 'dark'
-              ? 'bg-slate-950/98 border-slate-800 shadow-xl'
-              : 'bg-white/98 border-slate-200 shadow-md'
+              ? 'bg-slate-950/95 border-slate-800 text-slate-100'
+              : 'bg-white/95 border-slate-200 text-slate-900 shadow-xl'
           }`}
         >
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollTo(link.href)}
-              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                activeSection === link.id
-                  ? theme === 'dark'
-                    ? 'bg-cyan-950/60 text-cyan-400 border border-cyan-800/50'
-                    : 'bg-cyan-50 text-cyan-700 border border-cyan-200'
-                  : theme === 'dark'
-                  ? 'text-slate-300 hover:bg-slate-900'
-                  : 'text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
+          <div className="flex flex-col space-y-1.5 mb-5">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => scrollTo(link.href)}
+                  className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? theme === 'dark'
+                        ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 font-semibold'
+                        : 'text-cyan-700 bg-cyan-50 border border-cyan-200 font-semibold'
+                      : theme === 'dark'
+                      ? 'text-slate-300 hover:bg-slate-900'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+          </div>
 
-          <div className="pt-3 border-t border-slate-800/60 flex flex-col gap-2">
+          <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setLang(lang === 'id' ? 'en' : 'id')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  theme === 'dark' ? 'border-slate-800 bg-slate-900 text-slate-200' : 'border-slate-200 bg-slate-100 text-slate-700'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5 text-cyan-400" />
+                <span>{lang === 'id' ? 'English (EN)' : 'Bahasa (ID)'}</span>
+              </button>
+
+              <button
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                className={`p-2 rounded-lg border ${
+                  theme === 'dark' ? 'border-slate-800 bg-slate-900 text-amber-400' : 'border-slate-200 bg-slate-100 text-slate-700'
+                }`}
+              >
+                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+            </div>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium border ${
-                theme === 'dark' ? 'border-slate-700 bg-slate-900 text-slate-200' : 'border-slate-300 bg-slate-50 text-slate-800'
-              }`}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950"
             >
-              <FileText className="w-4 h-4 text-cyan-500" />
-              <span>{lang === 'id' ? 'Buka Ringkasan CV / Resume' : 'View Quick CV / Resume'}</span>
-            </button>
-            <button
-              onClick={() => scrollTo('#kontak')}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400"
-            >
-              <Send className="w-4 h-4" />
-              <span>{lang === 'id' ? 'Hubungi Konsultan' : 'Get In Touch'}</span>
+              <FileText className="w-3.5 h-3.5" />
+              <span>{lang === 'id' ? 'Buka CV' : 'View CV'}</span>
             </button>
           </div>
         </div>

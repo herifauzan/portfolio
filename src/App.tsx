@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ClientTrustBar } from './components/ClientTrustBar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -8,18 +9,25 @@ import { CostEngineeringCalculator } from './components/CostEngineeringCalculato
 import { CertificationsPublications } from './components/CertificationsPublications';
 import { ContactSection } from './components/ContactSection';
 import { ResumePreviewModal } from './components/ResumePreviewModal';
+import { ProjectModal } from './components/ProjectModal';
 import { Footer } from './components/Footer';
 import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { BackToTopFloatingButton } from './components/BackToTopFloatingButton';
 import { PortfolioAIChatbot } from './components/PortfolioAIChatbot';
+import { CommandPalette } from './components/CommandPalette';
+import { ToastProvider, useToast } from './components/Toast';
 import { useDocumentMetadata } from './hooks/useDocumentMetadata';
-import { Language, ThemeMode } from './types';
+import { Language, ThemeMode, Project } from './types';
 
-export default function App() {
+function PortfolioApp() {
   const [lang, setLang] = useState<Language>('id');
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [activeSection, setActiveSection] = useState<string>('tentang');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  const [paletteSelectedProject, setPaletteSelectedProject] = useState<Project | null>(null);
+
+  const { showToast } = useToast();
 
   // Dynamically update document title, description, OG meta tags, and accessibility announcer
   useDocumentMetadata(activeSection, lang);
@@ -35,6 +43,18 @@ export default function App() {
       root.classList.remove('dark');
     }
   }, [theme]);
+
+  // Global keyboard shortcut for Command Palette (Ctrl+K or Cmd+K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Observer to track active section for nav highlighting
   useEffect(() => {
@@ -88,17 +108,22 @@ export default function App() {
         setTheme={setTheme}
         activeSection={activeSection}
         onOpenResume={() => setIsResumeOpen(true)}
+        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
       />
 
       {/* Main Content Area */}
       <main>
-        {/* 1. Hero & Executive Summary */}
+        {/* 1. Hero & Executive Summary with Architecture Cockpit */}
         <Hero
           lang={lang}
           theme={theme}
           onExploreProjects={() => scrollToSection('proyek')}
           onOpenContact={() => scrollToSection('kontak')}
+          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         />
+
+        {/* Client Trust & Enterprise Track Record Bar */}
+        <ClientTrustBar lang={lang} theme={theme} />
 
         {/* 2. Featured Projects & Architecture Case Studies */}
         <ProjectsSection lang={lang} theme={theme} />
@@ -114,6 +139,7 @@ export default function App() {
           lang={lang}
           theme={theme}
           onContactClick={() => scrollToSection('kontak')}
+          onShowToast={showToast}
         />
 
         {/* 6. Certifications, Publications & Education Background */}
@@ -129,7 +155,7 @@ export default function App() {
       {/* Floating Back to Top Action Button */}
       <BackToTopFloatingButton lang={lang} theme={theme} />
 
-      {/* Interactive AI Portfolio Chatbot (Gemini 3.7 Flash + Full Knowledge Base) */}
+      {/* Interactive AI Portfolio Chatbot (Gemini + Local Knowledge Engine) */}
       <PortfolioAIChatbot
         lang={lang}
         theme={theme}
@@ -144,6 +170,40 @@ export default function App() {
         lang={lang}
         theme={theme}
       />
+
+      {/* Global Command Palette (Cmd+K / Ctrl+K) */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        lang={lang}
+        setLang={setLang}
+        theme={theme}
+        setTheme={setTheme}
+        onNavigate={scrollToSection}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onSelectProject={(proj) => setPaletteSelectedProject(proj)}
+        onShowToast={showToast}
+      />
+
+      {/* Modal for Project Selected via Command Palette */}
+      {paletteSelectedProject && (
+        <ProjectModal
+          project={paletteSelectedProject}
+          isOpen={Boolean(paletteSelectedProject)}
+          onClose={() => setPaletteSelectedProject(null)}
+          lang={lang}
+          theme={theme}
+        />
+      )}
     </div>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState<ThemeMode>('dark');
+  return (
+    <ToastProvider theme={theme}>
+      <PortfolioApp />
+    </ToastProvider>
   );
 }
