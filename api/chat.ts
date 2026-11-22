@@ -45,41 +45,42 @@ Tugas Anda adalah berdialog dengan ramah, profesional, cerdas, dan akurat menjaw
 13. TOGAF 9.2 Certified Enterprise Architect (The Open Group)
 
 === 18+ PROYEK & CASE STUDIES ARSITEKTUR ===
-1. Enterprise Architecture Assessment BRImo (PT Bank Rakyat Indonesia / BRI)
-   - Lingkup: Audit arsitektur digital banking super app skala nasional, kesiapan adopsi cloud, high concurrency resilience, roadmap microservices.
+PENTING: Demi kepatuhan etika profesional dan Non-Disclosure Agreement (NDA), nama resmi klien disamarkan dengan deskripsi industri/sektor formal.
+1. Enterprise Architecture Assessment Super App Digital Banking (Bank BUMN Tier-1 Terbesar)
+   - Lingkup: Audit arsitektur super app perbankan digital skala nasional, kesiapan adopsi cloud, high concurrency resilience, roadmap microservices.
    - Nilai Proyek: Rp 10 Miliar (Nilai Tanggung Jawab: Rp 500 Juta).
-2. Architecture Assessment Restrukturisasi Paska Merger BSI (PT Bank Syariah Indonesia)
+2. Architecture Assessment Restrukturisasi Paska Merger Core Banking (Bank Syariah Terbesar)
    - Lingkup: Konsolidasi sistem core banking dari 3 bank syariah BUMN pasca merger, standarisasi tata kelola IT, kepatuhan regulasi OJK & Bank Indonesia.
    - Nilai Proyek: Rp 10 Miliar (Nilai Tanggung Jawab: Rp 500 Juta).
-3. Enterprise Architecture Assessment MyPertamina (PT Pertamina Patra Niaga)
+3. Enterprise Architecture Assessment Platform Distribusi Energi Nasional (BUMN Energi Nasional)
    - Lingkup: Audit menyeluruh platform penyaluran subsidi energi nasional, optimasi API Gateway, caching tier, dan ketahanan transaksi terdistribusi.
    - Nilai Proyek: Rp 3 Miliar (Nilai Tanggung Jawab: Rp 200 Juta).
-4. Infrastruktur Kubernetes & CI/CD DQM Telkomsel (PT Telekomunikasi Selular)
+4. Infrastruktur Kubernetes & CI/CD DQM (Operator Telekomunikasi Tier-1 Indonesia)
    - Lingkup: Pengelolaan klaster Kubernetes untuk data quality monitoring analitik telekomunikasi, otomatisasi CI/CD, observabilitas Prometheus & Grafana.
    - Nilai Proyek: Rp 2 Miliar (Nilai Tanggung Jawab: Rp 200 Juta).
-5. Modernisasi Microservices AKS & Hybrid Connectivity Interport (PT Interport Mandiri Utama / Indika Energy Group)
+5. Modernisasi Microservices AKS & Hybrid Connectivity (Grup Energi & Logistik Maritim)
    - Lingkup: Arsitektur microservices Azure AKS, site-to-site IPsec VPN hybrid connectivity, migrasi tenant Azure cloud-native logistik & terminal pelabuhan.
    - Nilai Proyek: Rp 1.2 Miliar (Nilai Tanggung Jawab: Rp 300 Juta).
-6. Well-Architected Framework Assessment (Waskita, Petrosea, iSeller)
+6. Well-Architected Framework Assessment (Konsorsium BUMN Karya, Tambang & SaaS)
    - Lingkup: Audit 5 pilar cloud (Reliability, Security, Performance, Cost, Operations) menghasilkan penghematan biaya bulanan 20-30%.
    - Nilai Proyek: Rp 1.1 Miliar+ (Nilai Tanggung Jawab: Rp 150 Juta).
-7. Migrasi ALPENS ke AWS Cloud (Allianz Indonesia)
+7. Migrasi Sistem Asuransi Jiwa Inti ke AWS Multi-AZ (Asuransi Multinasional Global)
    - Lingkup: Re-arsitektur sistem asuransi kritis on-premise ke AWS Multi-AZ (EC2, RDS) dengan zero data loss dan enkripsi standar finansial.
    - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 150 Juta).
-8. Optimasi Sistem Obligasi Bursa Efek Indonesia (PT Bursa Efek Indonesia / IDX)
+8. Optimasi Kueri Sistem Transaksi Obligasi (Otoritas Pasar Modal & Bursa Efek Nasional)
    - Lingkup: Backend Python/Flask, optimasi kueri database pasar modal obligasi, integrasi data sekuritas.
    - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 120 Juta).
-9. Automated Migration Engine Sitecore ke Sitefinity (Singapore Government - NEA, MoE, Customs SG)
-   - Lingkup: Engine ETL otomatis berbasis C# .NET untuk memigrasikan ratusan ribu konten portal kementerian Singapura tanpa downtime.
+9. Automated Migration Engine Multi-Portal Kementerian (Pemerintah Singapura / GovTech)
+   - Lingkup: Engine ETL otomatis berbasis C# .NET untuk memigrasikan ratusan ribu konten portal kementerian tanpa downtime.
    - Nilai Proyek: Rp 900 Juta (Nilai Tanggung Jawab: Rp 150 Juta).
-10. Workshop AI-SDLC untuk Bank Central Asia (PT Bank Central Asia Tbk / BCA)
+10. Workshop AI-SDLC Enterprise (Bank Komersial Swasta Tier-1 Terbesar)
     - Lingkup: Pelatihan intensif integrasi AI pada siklus software development perbankan, refactoring aman, otomatisasi unit test, secure prompt engineering.
     - Nilai Proyek: Rp 200 Juta (Nilai Tanggung Jawab: Rp 100 Juta).
-11. AI-SDLC Enablement & Otomasi GitHub Enterprise di AnterAja (PT Tri Adi Bersama)
+11. AI-SDLC Enablement & Otomasi GitHub Enterprise (Ekspedisi & Logistik Last-Mile Nasional)
     - Lingkup: Standardisasi workflow engineering bertenaga AI, CI/CD GitHub Actions, secure coding framework.
     - Nilai Proyek: Rp 107 Juta (Nilai Tanggung Jawab: Rp 50 Juta).
-12. Pelatihan Korporat Container & Microservices (PT Pegadaian, Pertamina, PPATK)
-    - Lingkup: Pelatihan hands-on lab Docker & Kubernetes untuk BUMN & lembaga negara.
+12. Pelatihan Korporat Container & Microservices (BUMN Keuangan, Energi & Lembaga Negara)
+    - Lingkup: Pelatihan hands-on lab Docker & Kubernetes untuk BUMN & lembaga intelijen negara.
     - Nilai Proyek: Rp 68.4 Juta (Nilai Tanggung Jawab: Rp 68.4 Juta).
 
 === PENGALAMAN KERJA ===
@@ -146,23 +147,24 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
       `Detail verifikasi dan badge dapat Anda lihat langsung pada bagian **Sertifikasi & Publikasi** di website ini.`;
   }
 
-  if (q.includes('bri') || q.includes('bsi') || q.includes('bca') || q.includes('pertamina') || q.includes('proyek') || q.includes('project') || q.includes('telkomsel')) {
+  // Banking / Energy / Telecom Enterprise Projects
+  if (q.includes('bri') || q.includes('bsi') || q.includes('bca') || q.includes('pertamina') || q.includes('proyek') || q.includes('project') || q.includes('telkomsel') || q.includes('klien') || q.includes('client')) {
     if (lang === 'en') {
-      return `Heri has led key architecture and modernization initiatives for Tier-1 institutions:\n\n` +
-        `- **BRImo Enterprise Architecture Assessment (Bank BRI)**: High-concurrency national banking super app audit & cloud-native migration blueprint (Project Value: Rp 10 Billion).\n` +
-        `- **Post-Merger IT Consolidation (Bank Syariah Indonesia - BSI)**: Core banking consolidation and compliance alignment (Project Value: Rp 10 Billion).\n` +
-        `- **MyPertamina Architecture Audit (Pertamina Patra Niaga)**: Distributed API gateway, caching tier & resilient subsidy distribution (Project Value: Rp 3 Billion).\n` +
-        `- **Kubernetes CI/CD DQM (Telkomsel)**: Analytics cluster governance & Prometheus observability (Project Value: Rp 2 Billion).\n` +
-        `- **AI-SDLC Banking Workshop (Bank Central Asia - BCA)**: AI-assisted development standards, refactoring, and automated testing (Project Value: Rp 200 Million).\n\n` +
-        `Check out the **Featured Projects** section for deep-dive case studies and measurable ROI!`;
+      return `Heri has led key architecture and modernization initiatives for Tier-1 institutions (client identities anonymized per NDA):\n\n` +
+        `- **Tier-1 State-Owned Commercial Bank**: Enterprise Architecture Assessment for National Digital Banking Super App (Project Value: Rp 10 Billion).\n` +
+        `- **Largest Islamic Commercial Bank**: Post-Merger IT Restructuring & Core Banking Architecture Consolidation (Project Value: Rp 10 Billion).\n` +
+        `- **National Energy & Fuel Enterprise**: Architecture Audit for High-Concurrency Subsidy Platform (Project Value: Rp 3 Billion).\n` +
+        `- **Tier-1 Telecommunications Provider**: Kubernetes Cluster Infrastructure & CI/CD Telemetry (Project Value: Rp 2 Billion).\n` +
+        `- **Tier-1 Private Commercial Bank**: AI-SDLC Engineering Enablement & Secure Banking Workshop (Project Value: Rp 200 Million).\n\n` +
+        `*(Note: In strict compliance with NDA, all client identities are represented by formal industry descriptors)*. Check out the **Portfolio Projects** section for details!`;
     }
-    return `Heri memiliki rekam jejak arsitektur pada berbagai institusi perbankan & enterprise terkemuka:\n\n` +
-      `- **Enterprise Architecture Assessment BRImo (Bank BRI)**: Audit arsitektur super app digital banking nasional, kesiapan cloud, dan ketahanan transaksi tinggi (Nilai Proyek: Rp 10 Miliar).\n` +
-      `- **Restrukturisasi Paska Merger BSI (Bank Syariah Indonesia)**: Konsolidasi sistem core banking dari 3 bank BUMN syariah pasca merger (Nilai Proyek: Rp 10 Miliar).\n` +
-      `- **Enterprise Architecture Assessment MyPertamina**: Optimasi API gateway dan ketahanan platform subsidi energi nasional (Nilai Proyek: Rp 3 Miliar).\n` +
-      `- **Infrastruktur Kubernetes DQM (Telkomsel)**: Orkestrasi klaster K8s dan observabilitas analitik telekomunikasi (Nilai Proyek: Rp 2 Miliar).\n` +
-      `- **Workshop AI-SDLC untuk BCA (Bank Central Asia)**: Pelatihan teknis integrasi AI pada siklus coding dan automated unit testing (Nilai Proyek: Rp 200 Juta).\n\n` +
-      `Anda dapat menelusuri studi kasus lengkap di tab **Portofolio Proyek** pada halaman ini.`;
+    return `Heri memiliki rekam jejak arsitektur pada berbagai institusi perbankan & enterprise terkemuka (nama klien disamarkan demi kepatuhan Non-Disclosure Agreement / NDA):\n\n` +
+      `- **Bank BUMN Tier-1 Terbesar**: Asesmen arsitektur super app digital banking nasional, kesiapan cloud, dan ketahanan transaksi tinggi (Nilai Proyek: Rp 10 Miliar).\n` +
+      `- **Bank Syariah Terbesar Indonesia**: Konsolidasi sistem core banking paska merger 3 bank syariah BUMN (Nilai Proyek: Rp 10 Miliar).\n` +
+      `- **BUMN Energi & Bahan Bakar Nasional**: Asesmen arsitektur platform penyaluran subsidi energi nasional (Nilai Proyek: Rp 3 Miliar).\n` +
+      `- **Operator Telekomunikasi Tier-1**: Infrastruktur klaster Kubernetes dan observabilitas analitik telekomunikasi (Nilai Proyek: Rp 2 Miliar).\n` +
+      `- **Bank Swasta Tier-1 Terkemuka**: Workshop integrasi AI-SDLC dan standardisasi automated unit testing (Nilai Proyek: Rp 200 Juta).\n\n` +
+      `*(Catatan: Nama resmi klien disamarkan demi mematuhi Non-Disclosure Agreement / NDA)*. Anda dapat menelusuri studi kasus lengkap di tab **Portofolio Proyek** pada halaman ini.`;
   }
 
   if (q.includes('finops') || q.includes('cost') || q.includes('biaya') || q.includes('hemat') || q.includes('kalkulator') || q.includes('calculator')) {
@@ -213,18 +215,18 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
   }
 
   if (lang === 'en') {
-    return `Hello! I am Heri's AI Portfolio Assistant. Heri Fauzan is a **Trainer & Information Technology Consultant** and **Cloud Solutions Architect Specialist** with 8+ years of enterprise experience, 13 official certifications, and proven track record across Bank BRI, BSI, Telkomsel, Pertamina, BCA, Allianz, and Singapore Government.\n\n` +
+    return `Hello! I am Heri's AI Portfolio Assistant. Heri Fauzan is a **Trainer & Information Technology Consultant** and **Cloud Solutions Architect Specialist** with 8+ years of enterprise experience, 13 official certifications, and proven track record across Tier-1 Commercial Banks, National Energy SOEs, Major Telecom Operators, Global Insurers, and Singapore Government Agencies (anonymized per NDA).\n\n` +
       `You can ask me about:\n` +
-      `- **Projects & Architecture Case Studies** (BRImo, BSI, MyPertamina, AKS, Allianz)\n` +
+      `- **Projects & Architecture Case Studies** (Tier-1 Banking, Energy SOE, Islamic Core Banking, Global Insurer)\n` +
       `- **13 Cloud & Technology Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
       `- **FinOps & Cloud Cost Optimization**\n` +
       `- **Technical Competencies & DevOps Tools**\n` +
       `- **Work History & Education (ITB & Binus)**\n` +
       `- **Contact Information & Consulting Inquiries**`;
   }
-  return `Halo! Saya asisten AI resmi portofolio Heri Fauzan. Ir. Heri Fauzan, S.T., M.M. adalah **Trainer & Information Technology Consultant** serta **Cloud Solutions Architect Specialist** dengan 8+ tahun pengalaman enterprise, 13 sertifikasi internasional, dan portofolio rekayasa arsitektur di Bank BRI, BSI, Telkomsel, Pertamina, BCA, Allianz, hingga Singapore Government.\n\n` +
+  return `Halo! Saya asisten AI resmi portofolio Heri Fauzan. Ir. Heri Fauzan, S.T., M.M. adalah **Trainer & Information Technology Consultant** serta **Cloud Solutions Architect Specialist** dengan 8+ tahun pengalaman enterprise, 13 sertifikasi internasional, dan portofolio rekayasa arsitektur di Bank BUMN Tier-1, Bank Syariah Terbesar, BUMN Energi Nasional, Operator Telko, Asuransi Global, hingga Badan Otoritas Singapura (disamarkan sesuai NDA).\n\n` +
     `Anda dapat bertanya tentang:\n` +
-    `- **Studi Kasus Proyek** (BRImo, BSI, MyPertamina, AKS Interport, Allianz)\n` +
+    `- **Studi Kasus Proyek** (Perbankan Tier-1, BUMN Energi, Core Banking Syariah, Asuransi Global)\n` +
     `- **13 Sertifikasi Resmi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
     `- **FinOps & Penghematan Biaya Cloud**\n` +
     `- **Keahlian Teknis & DevOps Tools**\n` +

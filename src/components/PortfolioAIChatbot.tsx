@@ -62,12 +62,12 @@ export const PortfolioAIChatbot: React.FC<PortfolioAIChatbotProps> = ({
       role: 'assistant',
       content:
         lang === 'id'
-          ? `Halo! 👋 Saya **Heri AI Assistant**, asisten digital resmi portofolio **Ir. Heri Fauzan, S.T., M.M.**\n\nSaya siap menjawab segala pertanyaan Anda mengenai:\n- 🏛️ **18+ Proyek Arsitektur Enterprise** (Bank BRI, BSI, MyPertamina, AKS Interport, Allianz)\n- 🏆 **13 Sertifikasi Resmi Cloud & Teknologi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n- 💰 **FinOps & Penghematan Biaya Cloud** (15%–30% ROI)\n- 🛠️ **Keahlian Teknis** (Kubernetes, DevOps, .NET, Python, Go)\n- 💼 **Konsultasi, Pelatihan Korporat & Kontak**`
-          : `Hello! 👋 I am **Heri AI Assistant**, the official digital portfolio guide for **Ir. Heri Fauzan, S.T., M.M.**\n\nI can assist you with details regarding:\n- 🏛️ **18+ Enterprise Architecture Projects** (Bank BRI, BSI, MyPertamina, AKS Interport, Allianz)\n- 🏆 **13 Official Cloud & Tech Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n- 💰 **FinOps & Cloud Cost Engineering** (15%–30% ROI)\n- 🛠️ **Technical Capabilities** (Kubernetes, DevOps, .NET, Python, Cloud)\n- 💼 **Consulting, Corporate Training & Hiring**`,
+          ? `Halo! 👋 Saya **Heri AI Assistant**, asisten digital resmi portofolio **Ir. Heri Fauzan, S.T., M.M.**\n\nSaya siap menjawab segala pertanyaan Anda mengenai:\n- 🏛️ **18+ Proyek Arsitektur Enterprise** (Bank BUMN Tier-1, Bank Syariah Terbesar, BUMN Energi, Asuransi Global - *disamarkan sesuai NDA*)\n- 🏆 **13 Sertifikasi Resmi Cloud & Teknologi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n- 💰 **FinOps & Penghematan Biaya Cloud** (15%–30% ROI)\n- 🛠️ **Keahlian Teknis** (Kubernetes, DevOps, .NET, Python, Go)\n- 💼 **Konsultasi, Pelatihan Korporat & Kontak**`
+          : `Hello! 👋 I am **Heri AI Assistant**, the official digital portfolio guide for **Ir. Heri Fauzan, S.T., M.M.**\n\nI can assist you with details regarding:\n- 🏛️ **18+ Enterprise Architecture Projects** (Tier-1 State Bank, Major Islamic Bank, Energy SOE, Global Insurer - *anonymized per NDA*)\n- 🏆 **13 Official Cloud & Tech Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n- 💰 **FinOps & Cloud Cost Engineering** (15%–30% ROI)\n- 🛠️ **Technical Capabilities** (Kubernetes, DevOps, .NET, Python, Cloud)\n- 💼 **Consulting, Corporate Training & Hiring**`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       actionChips: [
         { label: lang === 'id' ? '🏆 13 Sertifikasi' : '🏆 13 Certifications', actionType: 'scroll', target: 'sertifikasi' },
-        { label: lang === 'id' ? '🏛️ Proyek BRImo & BSI' : '🏛️ BRImo & BSI Projects', actionType: 'scroll', target: 'proyek' },
+        { label: lang === 'id' ? '🏛️ Proyek Perbankan & BUMN' : '🏛️ Banking & SOE Projects', actionType: 'scroll', target: 'proyek' },
         { label: lang === 'id' ? '💰 Kalkulator FinOps' : '💰 FinOps Calculator', actionType: 'scroll', target: 'finops-calculator' },
         { label: lang === 'id' ? '📄 Lihat CV / Resume' : '📄 View Full CV', actionType: 'modal', target: 'resume' },
         { label: lang === 'id' ? '✉️ Hubungi Heri' : '✉️ Contact Heri', actionType: 'scroll', target: 'kontak' },
@@ -106,8 +106,8 @@ export const PortfolioAIChatbot: React.FC<PortfolioAIChatbotProps> = ({
       icon: Briefcase,
       text:
         lang === 'id'
-          ? 'Ceritakan pengalaman proyek Heri di Bank BRI dan BSI'
-          : 'Tell me about Heri’s architecture projects at Bank BRI and BSI',
+          ? 'Ceritakan pengalaman proyek arsitektur perbankan enterprise Heri'
+          : 'Tell me about Heri’s enterprise banking architecture projects',
     },
     {
       id: 'finops',
@@ -193,8 +193,8 @@ export const PortfolioAIChatbot: React.FC<PortfolioAIChatbotProps> = ({
       console.error('Chat error:', err);
       const fallbackReply =
         lang === 'id'
-          ? `Heri Fauzan adalah **Trainer & Information Technology Consultant** dan **Lead Cloud Solutions Architect** dengan 8+ tahun pengalaman, 13 sertifikasi internasional, serta rekam jejak arsitektur di Bank BRI, BSI, Pertamina, dan Allianz.\n\nSilakan langsung hubungi Heri via email: **heri_fauzan@outlook.com** / **herryfauzan@gmail.com** atau telusuri menu portofolio di website ini.`
-          : `Heri Fauzan is a **Trainer & Information Technology Consultant** and **Lead Cloud Solutions Architect** with 8+ years of experience, 13 certifications, and architecture track record at Bank BRI, BSI, Pertamina, and Allianz.\n\nFeel free to reach out directly via email at **heri_fauzan@outlook.com** / **herryfauzan@gmail.com** or browse the portfolio sections.`;
+          ? `Heri Fauzan adalah **Trainer & Information Technology Consultant** dan **Lead Cloud Solutions Architect** dengan 8+ tahun pengalaman, 13 sertifikasi internasional, serta rekam jejak arsitektur di Bank BUMN Tier-1, Bank Syariah Terbesar, BUMN Energi Nasional, dan Asuransi Global (disamarkan sesuai NDA).\n\nSilakan langsung hubungi Heri via email: **heri_fauzan@outlook.com** / **herryfauzan@gmail.com** atau telusuri menu portofolio di website ini.`
+          : `Heri Fauzan is a **Trainer & Information Technology Consultant** and **Lead Cloud Solutions Architect** with 8+ years of experience, 13 certifications, and architecture track record across Tier-1 Commercial Banks, Largest Islamic Bank, National Energy SOE, and Global Insurers (anonymized per NDA).\n\nFeel free to reach out directly via email at **heri_fauzan@outlook.com** / **herryfauzan@gmail.com** or browse the portfolio sections.`;
 
       const assistantMessage: Message = {
         id: `assistant-${Date.now()}`,
@@ -225,7 +225,7 @@ export const PortfolioAIChatbot: React.FC<PortfolioAIChatbotProps> = ({
       });
     }
 
-    if (t.includes('brimo') || t.includes('bsi') || t.includes('proyek') || t.includes('project') || t.includes('mypertamina')) {
+    if (t.includes('perbankan') || t.includes('banking') || t.includes('proyek') || t.includes('project') || t.includes('bumn') || t.includes('enterprise')) {
       chips.push({
         label: currentLang === 'id' ? '🏛️ Telusuri Proyek Arsitektur' : '🏛️ Browse Projects',
         actionType: 'scroll',

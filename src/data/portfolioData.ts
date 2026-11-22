@@ -175,7 +175,7 @@ export const projectsData: Project[] = [
     category: "banking",
     categoryLabel: { id: "Core Banking & DB", en: "Core Banking & DB" },
     period: "2016",
-    clientOrOrg: "PT Anabatic Technologies Tbk / PT Aristi Jasadata",
+    clientOrOrg: "Penyedia Solusi Teknologi Perbankan & Core Banking",
     role: { id: "Backend Software Engineer & Researcher", en: "Backend Software Engineer & Researcher" },
     overview: {
       id: "Melakukan riset dan pengembangan sistem core banking berbasis Mifos Open Source, melakukan migrasi database skala besar dari MySQL ke PostgreSQL, dan menyusun layer backend modular menggunakan Java Spring Framework.",
@@ -384,15 +384,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "brimo-architecture-assessment-bri",
-    title: "Enterprise Architecture Assessment Super App BRImo (Bank BRI)",
+    id: "tier1-banking-superapp-assessment",
+    title: "Enterprise Architecture Assessment Super App Digital Banking (Bank BUMN Tier-1)",
     subtitle: "Evaluasi Arsitektur Digital Banking, Kesiapan Cloud Adoption, & Skalabilitas Transaksi Tinggi",
-    titleEn: "Enterprise Architecture Assessment for BRImo Super App (Bank BRI)",
+    titleEn: "Enterprise Architecture Assessment for Tier-1 National Digital Banking Super App",
     subtitleEn: "Digital Banking Architecture Evaluation, Cloud Adoption Readiness & High-Throughput Scalability",
     category: "assessment",
     categoryLabel: { id: "Architecture Assessment", en: "Architecture Assessment" },
     period: "05/2023 - 07/2023",
-    clientOrOrg: "PT Bank Rakyat Indonesia (Persero) Tbk (BRI)",
+    clientOrOrg: "Bank BUMN Tier-1 Terbesar di Indonesia",
     role: { id: "Cloud & Infrastructure Subject Matter Expert (Accenture)", en: "Cloud & Infrastructure Subject Matter Expert (Accenture)" },
     projectValue: "IDR 10.000.000.000",
     responsibilityValue: "IDR 2.000.000.000",
@@ -400,12 +400,12 @@ export const projectsData: Project[] = [
     difficulty: "Sangat Tinggi",
     scale: "Sangat Tinggi",
     overview: {
-      id: "Melaksanakan evaluasi arsitektur enterprise menyeluruh terhadap aplikasi super app perbankan BRImo. Menganalisis kesiapan sistem terhadap adopsi cloud, mengevaluasi performa, keamanan, dan skalabilitas beban puncak.",
-      en: "Conducted comprehensive enterprise application architecture assessment for BRImo super app. Analyzed system readiness for cloud adoption, evaluating peak-load performance, banking-grade security, and scalability."
+      id: "Melaksanakan evaluasi arsitektur enterprise menyeluruh terhadap aplikasi super app digital banking perbankan nasional. Menganalisis kesiapan sistem terhadap adopsi cloud, mengevaluasi performa, keamanan, dan skalabilitas beban puncak.",
+      en: "Conducted comprehensive enterprise application architecture assessment for national-scale digital banking super app. Analyzed system readiness for cloud adoption, evaluating peak-load performance, banking-grade security, and scalability."
     },
     problemStatement: {
-      id: "BRImo melayani jutaan transaksi perbankan harian dengan lonjakan ekstrem pada periode gajian dan hari raya, membutuhkan audit arsitektur komprehensif untuk memastikan kesiapan transisi cloud dan ketahanan zero-failure.",
-      en: "BRImo processes millions of daily transactions with intense traffic surges during peak periods, requiring rigorous architecture auditing to ensure seamless cloud transition and zero-failure resilience."
+      id: "Aplikasi super app digital banking melayani jutaan transaksi perbankan harian dengan lonjakan ekstrem pada periode gajian dan hari raya, membutuhkan audit arsitektur komprehensif untuk memastikan kesiapan transisi cloud dan ketahanan zero-failure.",
+      en: "The national banking super app processes millions of daily transactions with intense traffic surges during peak periods, requiring rigorous architecture auditing to ensure seamless cloud transition and zero-failure resilience."
     },
     solution: {
       id: "Menyusun evaluasi komprehensif berbasis TOGAF dan Cloud Architecture Best Practice, mengidentifikasi bottleneck performa, merumuskan rekomendasi re-arsitektur microservices, dan menyusun peta jalan (roadmap) transformasi digital.",
@@ -421,7 +421,7 @@ export const projectsData: Project[] = [
       ],
       highlights: [
         {
-          id: "Menghasilkan dokumen blueprint rekomendasi arsitektur resmi yang diadopsi direksi IT BRI.",
+          id: "Menghasilkan dokumen blueprint rekomendasi arsitektur resmi yang diadopsi direksi IT perbankan nasional.",
           en: "Delivered formal architecture blueprint and modernization roadmap approved by IT leadership."
         },
         {
@@ -451,15 +451,15 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
-    id: "bsi-postmerger-architecture-assessment",
-    title: "Enterprise Architecture Assessment Restrukturisasi Paska Merger BSI",
+    id: "islamic-bank-postmerger-assessment",
+    title: "Enterprise Architecture Assessment Restrukturisasi Paska Merger Bank Syariah Terbesar",
     subtitle: "Konsolidasi Arsitektur Sistem 3 Bank Syariah, Tata Kelola IT, & Kesiapan Cloud Adoption",
-    titleEn: "Enterprise Architecture Assessment for BSI Post-Merger Restructuring",
+    titleEn: "Enterprise Architecture Assessment for Post-Merger IT Restructuring of Largest Islamic Bank",
     subtitleEn: "System Architecture Consolidation of 3 Major Islamic Banks, IT Governance & Cloud Readiness",
     category: "assessment",
     categoryLabel: { id: "Architecture Assessment", en: "Architecture Assessment" },
     period: "10/2023 - 11/2023",
-    clientOrOrg: "PT Bank Syariah Indonesia Tbk (BSI)",
+    clientOrOrg: "Bank Syariah Terbesar di Indonesia",
     role: { id: "Cloud & Infrastructure Subject Matter Expert (Accenture)", en: "Cloud & Infrastructure Subject Matter Expert (Accenture)" },
     projectValue: "IDR 10.000.000.000",
     responsibilityValue: "IDR 2.000.000.000",
@@ -518,15 +518,15 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
-    id: "mypertamina-architecture-assessment",
-    title: "Enterprise Architecture Assessment Aplikasi MyPertamina",
+    id: "national-energy-subsidy-assessment",
+    title: "Enterprise Architecture Assessment Platform Penyaluran Energi & Subsidi Nasional",
     subtitle: "Evaluasi Arsitektur Platform Distribusi Energi Nasional & Ketahanan Beban Skala Tinggi",
-    titleEn: "Enterprise Architecture Assessment for MyPertamina National Platform",
+    titleEn: "Enterprise Architecture Assessment for National Energy Distribution & Subsidy Platform",
     subtitleEn: "Architecture Evaluation for National Energy Distribution & High-Concurrency Resilience",
     category: "assessment",
     categoryLabel: { id: "Architecture Assessment", en: "Architecture Assessment" },
     period: "08/2023 - 09/2023",
-    clientOrOrg: "PT Pertamina (Persero)",
+    clientOrOrg: "Badan Usaha Milik Negara (BUMN) Sektor Energi",
     role: { id: "Cloud & Infrastructure Subject Matter Expert (Accenture)", en: "Cloud & Infrastructure Subject Matter Expert (Accenture)" },
     projectValue: "IDR 3.000.000.000",
     responsibilityValue: "IDR 500.000.000",
@@ -534,8 +534,8 @@ export const projectsData: Project[] = [
     difficulty: "Tinggi",
     scale: "Sedang",
     overview: {
-      id: "Melakukan audit dan evaluasi arsitektur enterprise aplikasi MyPertamina untuk mendukung penyaluran subsidi energi nasional dengan volume transaksi masif di seluruh SPBU Indonesia.",
-      en: "Conducted enterprise architecture evaluation for the MyPertamina national platform, ensuring robust scalability for high-throughput energy distribution and subsidy transactions across Indonesia."
+      id: "Melakukan audit dan evaluasi arsitektur enterprise platform penyaluran subsidi energi nasional untuk mendukung penyaluran subsidi energi nasional dengan volume transaksi masif di seluruh SPBU Indonesia.",
+      en: "Conducted enterprise architecture evaluation for the national energy distribution & subsidy platform, ensuring robust scalability for high-throughput energy distribution and subsidy transactions across Indonesia."
     },
     problemStatement: {
       id: "Platform menghadapi lonjakan trafik bersamaan (high concurrency) dari jutaan kendaraan dan SPBU di seluruh Indonesia, memerlukan optimasi arsitektur untuk mencegah latency dan kegagalan transaksi.",
@@ -581,15 +581,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "telkomsel-dqm-kubernetes-devops",
-    title: "Infrastruktur Kubernetes & CI/CD Data Quality Management (DQM) Telkomsel",
+    id: "telecom-dqm-kubernetes-devops",
+    title: "Infrastruktur Kubernetes & CI/CD Data Quality Management (DQM) Telekomunikasi",
     subtitle: "Pengelolaan, Assessment & Otomasi DevOps untuk Platform Data Quality Telco",
-    titleEn: "Kubernetes Infrastructure & CI/CD for Telkomsel Data Quality Management (DQM)",
+    titleEn: "Kubernetes Infrastructure & CI/CD for Telecom Data Quality Management (DQM)",
     subtitleEn: "Kubernetes Operations, Infrastructure Assessment & CI/CD Automation for Telco DQM",
     category: "devops",
     categoryLabel: { id: "DevOps & K8s", en: "DevOps & K8s" },
     period: "10/2022 - 04/2023",
-    clientOrOrg: "PT Telekomunikasi Selular (Telkomsel)",
+    clientOrOrg: "Operator Telekomunikasi Selular Tier-1 Indonesia",
     role: { id: "DevOps Engineer (Accenture)", en: "DevOps Engineer (Accenture)" },
     projectValue: "IDR 2.000.000.000",
     responsibilityValue: "IDR 500.000.000",
@@ -597,8 +597,8 @@ export const projectsData: Project[] = [
     difficulty: "Sedang",
     scale: "Tinggi",
     overview: {
-      id: "Mengelola, melakukan assessment, dan mengoptimalkan infrastruktur klaster Kubernetes untuk sistem Data Quality Management (DQM) Telkomsel serta membangun automasi deployment pipeline CI/CD.",
-      en: "Managed, assessed, and optimized Kubernetes infrastructure for Telkomsel's Data Quality Management (DQM) platform, establishing automated CI/CD deployment pipelines."
+      id: "Mengelola, melakukan assessment, dan mengoptimalkan infrastruktur klaster Kubernetes untuk sistem Data Quality Management (DQM) operator telekomunikasi selular nasional serta membangun automasi deployment pipeline CI/CD.",
+      en: "Managed, assessed, and optimized Kubernetes infrastructure for the telecom operator's Data Quality Management (DQM) platform, establishing automated CI/CD deployment pipelines."
     },
     problemStatement: {
       id: "Pemrosesan data kualitas telekomunikasi bervolume terabyte memerlukan klaster Kubernetes yang stabil dengan deployment pipeline yang cepat, aman, dan minim intervensi manual.",
@@ -644,7 +644,7 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "interport-hybrid-microservices-aks",
+    id: "energy-logistics-aks-microservices",
     title: "Modernisasi Microservices AKS & Hybrid Connectivity On-Premise ke Cloud",
     subtitle: "Desain Arsitektur Microservices di Azure Kubernetes Service, Konektivitas Hybrid, & Tenant Migration",
     titleEn: "AKS Microservices Modernization & On-Premise to Cloud Hybrid Connectivity",
@@ -652,7 +652,7 @@ export const projectsData: Project[] = [
     category: "cloud",
     categoryLabel: { id: "Cloud & Kubernetes", en: "Cloud & Kubernetes" },
     period: "01/2020 - Sekarang",
-    clientOrOrg: "PT Interport Mandiri Utama",
+    clientOrOrg: "Grup Perusahaan Energi & Logistik Maritim Terintegrasi",
     role: { id: "Cloud Infrastructure & Solutions Architect (eComindo)", en: "Cloud Infrastructure & Solutions Architect (eComindo)" },
     projectValue: "IDR 1.200.000.000",
     responsibilityValue: "IDR 600.000.000",
@@ -707,15 +707,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "allianz-alpens-aws-migration",
-    title: "Migrasi Aplikasi Asuransi ALPENS ke AWS Cloud",
+    id: "life-insurance-aws-migration",
+    title: "Migrasi Sistem Inti Asuransi Jiwa ke AWS Cloud Multi-AZ",
     subtitle: "Re-Arsitektur & Pemindahan Sistem Asuransi dari On-Premise ke AWS Cloud Architecture",
-    titleEn: "Allianz ALPENS Insurance Application Migration to AWS Cloud",
+    titleEn: "Mission-Critical Life Insurance Core Platform Migration to AWS Cloud",
     subtitleEn: "System Re-Architecting & On-Premise to AWS Cloud Infrastructure Migration",
     category: "cloud",
     categoryLabel: { id: "AWS Cloud Migration", en: "AWS Cloud Migration" },
     period: "11/2023 - 02/2024",
-    clientOrOrg: "PT Asuransi Allianz Life Indonesia (Allianz)",
+    clientOrOrg: "Perusahaan Asuransi Jiwa Multinasional Global",
     role: { id: "Cloud Infrastructure & Solutions Architect (eComindo)", en: "Cloud Infrastructure & Solutions Architect (eComindo)" },
     projectValue: "IDR 900.000.000",
     responsibilityValue: "IDR 300.000.000",
@@ -723,8 +723,8 @@ export const projectsData: Project[] = [
     difficulty: "Sedang",
     scale: "Sedang",
     overview: {
-      id: "Merancang arsitektur cloud di Amazon Web Services (AWS) dan memimpin migrasi aplikasi asuransi kritis ALPENS dari infrastruktur On-Premise ke AWS Cloud sesuai standar keamanan data finansial.",
-      en: "Architected AWS cloud infrastructure and led the end-to-end migration of the critical ALPENS insurance platform from on-premise servers to AWS adhering to strict financial data security standards."
+      id: "Merancang arsitektur cloud di Amazon Web Services (AWS) dan memimpin migrasi aplikasi sistem inti asuransi kritis dari infrastruktur On-Premise ke AWS Cloud sesuai standar keamanan data finansial.",
+      en: "Architected AWS cloud infrastructure and led the end-to-end migration of the critical mission-critical life insurance core platform from on-premise servers to AWS adhering to strict financial data security standards."
     },
     problemStatement: {
       id: "Aplikasi asuransi pada server on-premise membutuhkan skalabilitas elastis, kepatuhan disaster recovery teruji, dan efisiensi biaya infrastruktur komputasi.",
@@ -770,15 +770,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "idx-obligation-web-platform",
-    title: "Pengelolaan & Optimasi Sistem Obligasi Bursa Efek Indonesia (IDX)",
+    id: "capital-market-bond-platform",
+    title: "Pengelolaan & Optimasi Sistem Transaksi Obligasi Pasar Modal Nasional",
     subtitle: "Pengembangan Backend, Pemeliharaan API, & Manajemen Database Obligasi Pasar Modal",
-    titleEn: "Obligation Web Platform Management & Optimization for Indonesia Stock Exchange (IDX)",
+    titleEn: "Capital Market Bond Trading & Query Optimization Platform",
     subtitleEn: "Backend Development, API Maintenance & Capital Market Bond Database Management",
     category: "banking",
     categoryLabel: { id: "Capital Market & Finance", en: "Capital Market & Finance" },
     period: "09/2019 - 12/2019",
-    clientOrOrg: "PT Bursa Efek Indonesia (IDX / BEI)",
+    clientOrOrg: "Otoritas Pasar Modal & Bursa Efek Nasional",
     role: { id: "Backend Programmer (eComindo)", en: "Backend Programmer (eComindo)" },
     projectValue: "IDR 900.000.000",
     responsibilityValue: "IDR 300.000.000",
@@ -786,8 +786,8 @@ export const projectsData: Project[] = [
     difficulty: "Sedang",
     scale: "Sedang",
     overview: {
-      id: "Mengelola, mengembangkan, dan memperbaiki sistem backend website Obligation Bursa Efek Indonesia (BEI). Merancang API backend, mengelola database sekuritas, dan mengoptimalkan performa respons aplikasi pasar modal.",
-      en: "Engineered and maintained backend systems for the Indonesia Stock Exchange (IDX) Bond/Obligation platform, optimizing financial data queries, APIs, and securities market integrations."
+      id: "Mengelola, mengembangkan, dan memperbaiki sistem backend platform obligasi pasar modal nasional. Merancang API backend, mengelola database sekuritas, dan mengoptimalkan performa respons aplikasi pasar modal.",
+      en: "Engineered and maintained backend systems for the national capital market bond trading platform, optimizing financial data queries, APIs, and securities market integrations."
     },
     problemStatement: {
       id: "Sistem obligasi pasar modal memerlukan ketepatan data finansial 100%, kueri data berkecepatan tinggi saat jam perdagangan bursa, dan stabilitas API yang andal.",
@@ -806,7 +806,7 @@ export const projectsData: Project[] = [
       ],
       highlights: [
         {
-          id: "Peningkatan responsivitas portal obligasi BEI untuk stakeholder pasar modal Indonesia.",
+          id: "Peningkatan responsivitas portal obligasi pasar modal untuk stakeholder pasar modal Indonesia.",
           en: "Enhanced data responsiveness for capital market participants and institutional stakeholders."
         }
       ]
@@ -832,15 +832,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "antera-ai-sdlc-github-enterprise",
-    title: "Enablement AI-SDLC & Otomasi dengan GitHub Enterprise di AnterAja",
+    id: "express-logistics-ai-sdlc-github",
+    title: "Enablement AI-SDLC & Otomasi CI/CD GitHub Enterprise pada Ekspedisi Nasional",
     subtitle: "Penerapan AI Developer Tools, CI/CD Pipeline Automation, & Secure Coding Framework",
-    titleEn: "AI-SDLC Enablement & DevOps Automation with GitHub Enterprise at AnterAja",
+    titleEn: "AI-SDLC Enablement & GitHub Enterprise CI/CD Automation for National Express Logistics",
     subtitleEn: "AI Developer Tooling, Automated CI/CD Pipelines & Secure Coding Framework Adoption",
     category: "training",
     categoryLabel: { id: "AI-SDLC & Enablement", en: "AI-SDLC & Enablement" },
     period: "03/2026 - 05/2026",
-    clientOrOrg: "PT Tri Adi Bersama (AnterAja)",
+    clientOrOrg: "Perusahaan Layanan Logistik & Ekspedisi Last-Mile Nasional",
     role: { id: "Cloud Infrastructure & Solutions Architect (eComindo)", en: "Cloud Infrastructure & Solutions Architect (eComindo)" },
     projectValue: "IDR 107.200.000",
     responsibilityValue: "IDR 100.000.000",
@@ -849,7 +849,7 @@ export const projectsData: Project[] = [
     scale: "Rendah",
     overview: {
       id: "Memimpin implementasi program enablement AI dalam Software Development Lifecycle (AI-SDLC) menggunakan GitHub Enterprise. Menyusun panduan secure coding berbantuan AI, integrasi CI/CD, dan automasi proses development.",
-      en: "Led the AI-SDLC enablement program using GitHub Enterprise at AnterAja, developing AI-assisted secure coding guidelines, CI/CD automation, and developer productivity workflows."
+      en: "Led the AI-SDLC enablement program using GitHub Enterprise at a leading national express logistics enterprise, developing AI-assisted secure coding guidelines, CI/CD automation, and developer productivity workflows."
     },
     problemStatement: {
       id: "Tim engineering logistik membutuhkan percepatan siklus rilis fitur perangkat lunak dengan tetap menjaga standar keamanan kode, konsistensi review, dan efisiensi waktu testing.",
@@ -895,15 +895,15 @@ export const projectsData: Project[] = [
     featured: false
   },
   {
-    id: "bca-github-enterprise-workshop",
-    title: "Workshop & Pelatihan AI-SDLC GitHub Enterprise untuk Bank Central Asia (BCA)",
+    id: "tier1-bank-ai-sdlc-workshop",
+    title: "Workshop & Pelatihan AI-SDLC GitHub Enterprise untuk Bank Swasta Tier-1 Terkemuka",
     subtitle: "Penyusunan Materi, Praktik Hands-On, & Integrasi AI dalam Siklus Pengembangan Perangkat Lunak",
-    titleEn: "AI-SDLC & GitHub Enterprise Corporate Workshop for Bank Central Asia (BCA)",
+    titleEn: "AI-SDLC & GitHub Enterprise Corporate Workshop for Tier-1 Private Bank",
     subtitleEn: "Curriculum Design, Hands-On Labs & AI Integration in Banking Software Lifecycle",
     category: "training",
     categoryLabel: { id: "AI-SDLC & Training", en: "AI-SDLC & Training" },
     period: "03/2026",
-    clientOrOrg: "PT Bank Central Asia Tbk (BCA)",
+    clientOrOrg: "Bank Komersial Swasta Tier-1 Terbesar di Indonesia",
     role: { id: "Enterprise Trainer & Solutions Architect (eComindo)", en: "Enterprise Trainer & Solutions Architect (eComindo)" },
     projectValue: "IDR 200.000.000",
     responsibilityValue: "IDR 100.000.000",
@@ -911,8 +911,8 @@ export const projectsData: Project[] = [
     difficulty: "Sedang",
     scale: "Rendah",
     overview: {
-      id: "Menyelenggarakan pelatihan dan workshop intensif AI-SDLC untuk engineering team BCA, menyusun silabus materi integrasi AI dalam coding, automasi CI/CD, dan best practice secure coding perbankan.",
-      en: "Delivered an intensive enterprise AI-SDLC workshop for Bank Central Asia (BCA) engineering teams, crafting specialized curricula covering AI-driven development, CI/CD automation, and secure coding."
+      id: "Menyelenggarakan pelatihan dan workshop intensif AI-SDLC untuk engineering team bank swasta tier-1, menyusun silabus materi integrasi AI dalam coding, automasi CI/CD, dan best practice secure coding perbankan.",
+      en: "Delivered an intensive enterprise AI-SDLC workshop for tier-1 private commercial bank engineering teams, crafting specialized curricula covering AI-driven development, CI/CD automation, and secure coding."
     },
     problemStatement: {
       id: "Tim pengembang perbankan memerlukan pemahaman mendalam tentang cara memanfaatkan AI secara aman dan efektif tanpa melanggar regulasi kerahasiaan dan kepatuhan perbankan.",
@@ -940,7 +940,7 @@ export const projectsData: Project[] = [
       {
         label: { id: "Tingkat Kepuasan", en: "Satisfaction Rate" },
         value: "98%",
-        description: { id: "Feedback positif dari peserta workshop BCA", en: "Positive evaluation score from BCA engineering attendees" }
+        description: { id: "Feedback positif dari peserta workshop perbankan swasta tier-1", en: "Positive evaluation score from tier-1 banking engineering attendees" }
       },
       {
         label: { id: "Penyampaian Silabus", en: "Curriculum Delivery" },
@@ -959,13 +959,13 @@ export const projectsData: Project[] = [
   {
     id: "sg-gov-cms-migration-tools",
     title: "Automated Migration Engine & Content ETL: Sitecore ke Sitefinity CMS",
-    subtitle: "Pembangunan Tools Otomasi Migrasi Konten Pemerintah Singapura (NEA, MoE, Customs SG)",
+    subtitle: "Pembangunan Tools Otomasi Migrasi Konten Pemerintah Singapura (Multi-Ministry Statutory Boards)",
     titleEn: "Automated Migration Engine & Content ETL: Sitecore to Sitefinity CMS",
-    subtitleEn: "Content Migration Automation Tools for Singapore Government (NEA, MoE, Customs SG)",
+    subtitleEn: "Content Migration Automation Tools for Singapore Government (Multi-Ministry Statutory Boards)",
     category: "fullstack",
     categoryLabel: { id: "Enterprise CMS & ETL", en: "Enterprise CMS & ETL" },
     period: "2017 - 2019",
-    clientOrOrg: "Singapore Government (NEA, MoE, Singapore Customs, PHC, CESS)",
+    clientOrOrg: "Kementerian & Badan Otoritas Pemerintah Singapura (GovTech / Statutory Boards)",
     role: { id: "Backend Software Engineer (Xtremax)", en: "Backend Software Engineer (Xtremax)" },
     projectValue: "IDR 900.000.000",
     responsibilityValue: "IDR 300.000.000",
@@ -1020,14 +1020,14 @@ export const projectsData: Project[] = [
   },
   {
     id: "well-architected-assessment-enterprise",
-    title: "Cloud Infrastructure Assessment Berbasis Well-Architected Framework (Waskita, Petrosea, iSeller)",
+    title: "Cloud Infrastructure Assessment Berbasis Well-Architected Framework (BUMN Konstruksi, Energi Tambang & SaaS)",
     subtitle: "Audit 5 Pilar Cloud Architecture (Reliability, Security, Performance, Cost, & Operations)",
-    titleEn: "Well-Architected Framework Cloud Infrastructure Assessment (Waskita, Petrosea, iSeller)",
+    titleEn: "Well-Architected Framework Cloud Infrastructure Assessment (BUMN Konstruksi, Energi Tambang & SaaS)",
     subtitleEn: "5-Pillar Cloud Architecture Audit (Reliability, Security, Performance, Cost & Operations)",
     category: "assessment",
     categoryLabel: { id: "Well-Architected Assessment", en: "Well-Architected Assessment" },
     period: "2024 - 2026",
-    clientOrOrg: "PT Waskita Karya (Persero) Tbk, PT Petrosea Tbk, & iSeller",
+    clientOrOrg: "Konsorsium Enterprise Nasional (BUMN Karya, Energi Tambang & SaaS)",
     role: { id: "Cloud Infrastructure & Solutions Architect (eComindo)", en: "Cloud Infrastructure & Solutions Architect (eComindo)" },
     projectValue: "IDR 1.100.000.000",
     responsibilityValue: "IDR 500.000.000",
@@ -1074,7 +1074,7 @@ export const projectsData: Project[] = [
       {
         label: { id: "Klien Institusional", en: "Enterprises Audited" },
         value: "3 Klien",
-        description: { id: "Waskita Karya, Petrosea, dan iSeller", en: "Waskita Karya, Petrosea, and iSeller" }
+        description: { id: "BUMN Konstruksi, kontraktor tambang, dan SaaS", en: "Infrastructure SOE, mining contractor, and SaaS" }
       }
     ],
     techStack: ["Well-Architected Framework", "Microsoft Azure", "AWS", "Security Auditing", "FinOps", "Cost Optimization", "K3 Nasional"],
@@ -1082,14 +1082,14 @@ export const projectsData: Project[] = [
   },
   {
     id: "enterprise-workshops-cloud-k8s-docker",
-    title: "Pelatihan Teknis Korporat: Microservices, Cloud Native & Docker (Pegadaian, Pertamina, PPATK)",
+    title: "Pelatihan Teknis Korporat: Microservices, Cloud Native & Docker (BUMN Keuangan, Energi & Lembaga Negara)",
     subtitle: "Penyusunan Kurikulum, Hands-On Labs, & Transfer Knowledge Arsitektur Modern untuk BUMN & Instansi Pemerintah",
-    titleEn: "Corporate Technical Workshops: Microservices, Cloud Native & Docker (Pegadaian, Pertamina, PPATK)",
+    titleEn: "Corporate Technical Workshops: Microservices, Cloud Native & Docker (BUMN Keuangan, Energi & Lembaga Negara)",
     subtitleEn: "Curriculum Design, Hands-On Labs & Modern Architecture Enablement for SOEs & Government",
     category: "training",
     categoryLabel: { id: "Technical Workshops", en: "Technical Workshops" },
     period: "2021 - 2025",
-    clientOrOrg: "PT Pegadaian, PT Pertamina (Persero), & PPATK",
+    clientOrOrg: "Lembaga Keuangan BUMN, BUMN Energi & Lembaga Intelijen Keuangan Negara",
     role: { id: "Enterprise Technical Trainer & Cloud Specialist", en: "Enterprise Technical Trainer & Cloud Specialist" },
     projectValue: "IDR 68.400.000",
     responsibilityValue: "IDR 68.400.000",
@@ -1097,8 +1097,8 @@ export const projectsData: Project[] = [
     difficulty: "Sedang",
     scale: "Rendah",
     overview: {
-      id: "Menyelenggarakan serangkaian workshop dan pelatihan teknis intensif bagi staf dan engineer di PT Pegadaian (Microservices), Pertamina (Cloud Native & Kubernetes), dan PPATK (Docker Containerization).",
-      en: "Delivered a series of specialized technical workshops and hands-on training sessions for engineers at Pegadaian (Microservices), Pertamina (Cloud Native & K8s), and PPATK (Docker Containerization)."
+      id: "Menyelenggarakan serangkaian workshop dan pelatihan teknis intensif bagi staf dan engineer di BUMN Jasa Keuangan (Microservices), BUMN Energi Nasional (Cloud Native & K8s), dan Lembaga Intelijen Keuangan Negara (Docker Containerization).",
+      en: "Delivered a series of specialized technical workshops and hands-on training sessions for engineers at State Financial Services SOE (Microservices), National Energy SOE (Cloud Native & K8s), and Financial Intelligence Agency (Docker Containerization)."
     },
     problemStatement: {
       id: "Kebutuhan akselerasi kompetensi internal staf teknis institusi dalam mengadopsi arsitektur container dan cloud-native guna mendukung modernisasi sistem perusahaan.",
@@ -1126,7 +1126,7 @@ export const projectsData: Project[] = [
       {
         label: { id: "Instansi Terlatih", en: "Institutions Trained" },
         value: "3 Lembaga",
-        description: { id: "Pegadaian, Pertamina, dan PPATK", en: "Pegadaian, Pertamina, and PPATK" }
+        description: { id: "BUMN Keuangan, Energi, dan Lembaga Intelijen Keuangan", en: "Financial SOE, Energy SOE, and Financial Intelligence Agency" }
       },
       {
         label: { id: "Materi Praktik", en: "Hands-On Labs" },

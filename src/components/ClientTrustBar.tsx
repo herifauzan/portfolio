@@ -10,44 +10,44 @@ interface ClientTrustBarProps {
 export const ClientTrustBar: React.FC<ClientTrustBarProps> = ({ lang, theme }) => {
   const clients = [
     {
-      name: 'Bank BRI (BRImo)',
-      tag: lang === 'id' ? 'Super App Skala Nasional' : 'Tier-1 Banking Super App',
+      name: lang === 'id' ? 'Bank BUMN Tier-1 Terbesar' : 'Tier-1 State-Owned Bank',
+      tag: lang === 'id' ? 'Super App Digital Banking Nasional' : 'Tier-1 Banking Super App',
       highlight: 'Rp 10 Miliar Proyek'
     },
     {
-      name: 'Bank Syariah Indonesia (BSI)',
-      tag: lang === 'id' ? 'Restrukturisasi Post-Merger' : 'Post-Merger IT Consolidation',
+      name: lang === 'id' ? 'Bank Syariah Terbesar Indonesia' : 'Largest Islamic Bank',
+      tag: lang === 'id' ? 'Restrukturisasi Post-Merger IT' : 'Post-Merger IT Consolidation',
       highlight: 'Core Banking'
     },
     {
-      name: 'PT Telkomsel',
-      tag: lang === 'id' ? 'Infrastruktur Kubernetes DQM' : 'Kubernetes & CI/CD Telemetry',
+      name: lang === 'id' ? 'Operator Telekomunikasi Terbesar' : 'Tier-1 National Telco',
+      tag: lang === 'id' ? 'Klaster Kubernetes & Observabilitas DQM' : 'Kubernetes & CI/CD Telemetry',
       highlight: 'K8s Cluster'
     },
     {
-      name: 'Pertamina Patra Niaga',
-      tag: lang === 'id' ? 'Audit Arsitektur MyPertamina' : 'National Subsidy Platform',
-      highlight: 'Resilience'
+      name: lang === 'id' ? 'BUMN Energi & Bahan Bakar' : 'National Energy Enterprise',
+      tag: lang === 'id' ? 'Asesmen Arsitektur Distribusi Subsidi' : 'National Subsidy Platform',
+      highlight: 'High Concurrency'
     },
     {
-      name: 'Bank Central Asia (BCA)',
-      tag: lang === 'id' ? 'AI-SDLC Enablement Workshop' : 'AI-SDLC Banking Workshop',
+      name: lang === 'id' ? 'Bank Swasta Tier-1 Terkemuka' : 'Tier-1 Private Bank',
+      tag: lang === 'id' ? 'Enablement AI-SDLC Engineering' : 'AI-SDLC Banking Workshop',
       highlight: 'AI Integration'
     },
     {
-      name: 'Allianz Indonesia',
-      tag: lang === 'id' ? 'Migrasi Kritis ke AWS Multi-AZ' : 'AWS Cloud Core Insurance',
+      name: lang === 'id' ? 'Asuransi Multinasional Global' : 'Global Insurance Enterprise',
+      tag: lang === 'id' ? 'Migrasi Kritis On-Prem ke AWS Multi-AZ' : 'AWS Cloud Core Insurance',
       highlight: 'Zero Downtime'
     },
     {
-      name: 'Singapore Government',
-      tag: lang === 'id' ? 'NEA, MoE, Customs SG Portals' : 'Automated CMS Migration',
+      name: lang === 'id' ? 'Kementerian Pemerintah Singapura' : 'Singapore Public Sector',
+      tag: lang === 'id' ? 'Automated CMS Content Migration' : 'GovTech Content Engine',
       highlight: 'GovTech'
     },
     {
-      name: 'Accenture Indonesia',
-      tag: lang === 'id' ? 'Cloud Architecture Specialist' : 'Global Consulting Practice',
-      highlight: 'Enterprise Multi-Cloud'
+      name: lang === 'id' ? 'Konglomerasi Energi & Logistik' : 'Energy & Logistics Terminal',
+      tag: lang === 'id' ? 'Modernisasi Microservices Azure AKS' : 'AKS Hybrid Cloud Modernization',
+      highlight: 'Hybrid Cloud'
     }
   ];
 
@@ -65,7 +65,7 @@ export const ClientTrustBar: React.FC<ClientTrustBarProps> = ({ lang, theme }) =
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-cyan-400"></span>
             <span className="text-xs uppercase tracking-wider font-bold text-cyan-500 dark:text-cyan-400">
-              {lang === 'id' ? 'Rekam Jejak Klien & Institusi Terpercaya' : 'Trusted by Tier-1 Enterprises & Institutions'}
+              {lang === 'id' ? 'Portofolio Klien & Institusi Terpercaya (Disamarkan Sesuai NDA)' : 'Trusted by Tier-1 Enterprises & Institutions (Anonymized per NDA)'}
             </span>
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-slate-400">

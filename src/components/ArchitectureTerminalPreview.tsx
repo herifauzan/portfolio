@@ -104,25 +104,25 @@ export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewPr
 
             <div className="text-slate-400 space-y-1 bg-slate-900/50 p-2.5 rounded-lg border border-slate-800">
               <div className="text-slate-500 flex justify-between">
-                <span>CLUSTER</span>
+                <span>CLUSTER (ANONYMIZED)</span>
                 <span>PROVIDER</span>
                 <span>TOPOLOGY</span>
                 <span>SLA</span>
               </div>
               <div className="text-slate-200 flex justify-between">
-                <span className="text-cyan-300 font-bold">brimo-core-prod</span>
+                <span className="text-cyan-300 font-bold">tier1-bank-superapp</span>
                 <span>Azure AKS</span>
                 <span>Multi-Region HA</span>
                 <span className="text-emerald-400 font-bold">99.99%</span>
               </div>
               <div className="text-slate-200 flex justify-between">
-                <span className="text-cyan-300 font-bold">bsi-merger-hub</span>
+                <span className="text-cyan-300 font-bold">islamic-banking-mesh</span>
                 <span>Hybrid Mesh</span>
                 <span>Core Banking</span>
                 <span className="text-emerald-400 font-bold">99.99%</span>
               </div>
               <div className="text-slate-200 flex justify-between">
-                <span className="text-cyan-300 font-bold">telkomsel-dqm</span>
+                <span className="text-cyan-300 font-bold">telecom-analytics-dqm</span>
                 <span>K8s Cluster</span>
                 <span>Prometheus/Grafana</span>
                 <span className="text-emerald-400 font-bold">99.99%</span>
@@ -203,7 +203,7 @@ export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewPr
         )}
       </div>
 
-      {/* Terminal Quick Interactive Actions */}
+      {/* Terminal Footer */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-t border-slate-800 text-2xs text-slate-400">
         <span>Click tabs above to inspect architecture telemetry</span>
         <span className="text-cyan-400 font-semibold">Ir. Heri Fauzan, S.T., M.M.</span>
