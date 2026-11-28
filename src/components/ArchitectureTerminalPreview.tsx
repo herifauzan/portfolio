@@ -35,7 +35,7 @@ const certHighlights = [
   'Certified Kubernetes Admin (CKA)',
   'GCP Professional Cloud Architect',
   'AWS Solutions Architect (SAA)',
-  'TOGAF 9.2 Enterprise Architect'
+  'Accenture MTA: Tech Architect Associate'
 ];
 
 export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewProps> = ({
@@ -181,7 +181,7 @@ export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewPr
               <div className="pt-1 space-y-1">
                 <div className="text-cyan-400 font-medium">$ whoami --credentials</div>
                 <p className="text-slate-300 text-xs">
-                  Role: <span className="text-slate-100 font-medium">Lead Solutions Architect</span> | TOGAF 9.2
+                  Role: <span className="text-slate-100 font-medium">Lead Solutions Architect</span> | Multi-Cloud &amp; CKA
                 </p>
                 <p className="text-slate-400 text-xs">
                   Alumni: <span className="text-slate-200">Institut Teknologi Bandung (ITB)</span> &amp;{' '}
@@ -244,7 +244,7 @@ export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewPr
                 ))}
               </div>
               <p className="text-[11px] text-slate-400 pt-1">
-                + 7 credentials across Security (AZ-500, SC-100), Terraform, and GitHub.
+                + 7 credentials across Azure (AZ-104, AZ-900, AI-900, DP-900, SC-900), Alibaba Cloud &amp; GCP-CDL.
               </p>
             </motion.div>
           )}

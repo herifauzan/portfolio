@@ -30,19 +30,19 @@ Tugas Anda adalah berdialog dengan ramah, profesional, cerdas, dan akurat menjaw
 - Ringkasan Pengalaman: 8+ tahun pengalaman industri, berfokus di perusahaan konsultan global (termasuk Accenture Indonesia) pada rekayasa perangkat lunak, multi-cloud enterprise (Azure, AWS, GCP), Kubernetes (CKA), modernisasi microservices, audit arsitektur, cost engineering FinOps, serta pelatihan korporat IT (BUMN, Bank Tier-1, Kementerian).
 
 === 13 SERTIFIKASI RESMI CLOUD & TEKNOLOGI ===
-1. Microsoft Certified: DevOps Engineer Expert (AZ-400)
-2. Microsoft Certified: Azure Solutions Architect Expert (AZ-305 / AZ-303 / AZ-304)
-3. Microsoft Certified: Cybersecurity Architect Expert (SC-100)
-4. Certified Kubernetes Administrator (CKA) - Cloud Native Computing Foundation (CNCF) & Linux Foundation
-5. Google Cloud Certified: Professional Cloud Architect (GCP PCA)
+1. Microsoft Certified: Azure Solutions Architect Expert (AZ-305)
+2. Microsoft Certified: Azure DevOps Engineer Expert (AZ-400)
+3. CNCF Certified Kubernetes Administrator (CKA) - Linux Foundation / CNCF
+4. Google Cloud Certified: Professional Cloud Architect (GCP-PCA)
+5. Microsoft Certified: Azure Administrator Associate (AZ-104)
 6. AWS Certified Solutions Architect - Associate (SAA-C03)
-7. GitHub Certified: Advanced Security (GHAS)
-8. GitHub Certified: Actions & CI/CD Automation
-9. HashiCorp Certified: Terraform Associate (003)
-10. Microsoft Certified: Azure Administrator Associate (AZ-104)
-11. Microsoft Certified: Azure Developer Associate (AZ-204)
-12. Microsoft Certified: Azure Security Engineer Associate (AZ-500)
-13. TOGAF 9.2 Certified Enterprise Architect (The Open Group)
+7. Alibaba Cloud Associate: Cloud Native (ACA-CN)
+8. MTA Program: Technology Architect Associate (Accenture)
+9. Microsoft Certified: Azure AI Fundamentals (AI-900)
+10. Microsoft Certified: Azure Data Fundamentals (DP-900)
+11. Microsoft Certified: Azure Fundamentals (AZ-900)
+12. Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900)
+13. Google Cloud Certified: Cloud Digital Leader (GCP-CDL)
 
 === 18+ PROYEK & CASE STUDIES ARSITEKTUR ===
 PENTING: Demi kepatuhan etika profesional dan Non-Disclosure Agreement (NDA), nama resmi klien disamarkan dengan deskripsi industri/sektor formal.
@@ -100,7 +100,7 @@ PENTING: Demi kepatuhan etika profesional dan Non-Disclosure Agreement (NDA), na
 - Cloud Architecture: Microsoft Azure (Expert), AWS, GCP, Hybrid Cloud & Networking, FinOps Cost Engineering, Well-Architected Framework.
 - DevOps Tools: Kubernetes (CKA Certified), Docker & Container Security, CI/CD GitOps (GitHub Actions, Azure Pipelines, GitLab CI), IaC (Terraform, Ansible, Bicep), Monitoring (Prometheus, Grafana, Datadog), DevSecOps (SonarQube, Vault).
 - Languages: C# & .NET Core / ASP.NET, Python (FastAPI, Flask), Java & Spring Boot, TypeScript / JavaScript & React, SQL (PostgreSQL, SQL Server, MySQL), Linux Shell / Bash.
-- Enterprise Consulting: Enterprise Architecture Assessment (TOGAF), AI-SDLC Developer Enablement, Enterprise CMS, Corporate Training & Labs.
+- Enterprise Consulting: Enterprise Architecture Assessment, AI-SDLC Developer Enablement, Enterprise CMS, Corporate Training & Labs.
 
 === ATURAN RESPON ===
 - Jawablah dalam bahasa yang digunakan oleh pengguna (Bahasa Indonesia atau Bahasa Inggris).
@@ -115,35 +115,35 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
   if (q.includes('sertifikasi') || q.includes('certif') || q.includes('13') || q.includes('expert') || q.includes('cka')) {
     if (lang === 'en') {
       return `Heri Fauzan holds **13 Official Cloud & Technology Certifications**, including:\n\n` +
-        `1. **Microsoft Certified: DevOps Engineer Expert** (AZ-400)\n` +
-        `2. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
-        `3. **Microsoft Certified: Cybersecurity Architect Expert** (SC-100)\n` +
-        `4. **Certified Kubernetes Administrator (CKA)** - CNCF & Linux Foundation\n` +
-        `5. **Google Cloud Certified: Professional Cloud Architect** (GCP PCA)\n` +
+        `1. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
+        `2. **Microsoft Certified: Azure DevOps Engineer Expert** (AZ-400)\n` +
+        `3. **CNCF Certified Kubernetes Administrator (CKA)** - Linux Foundation / CNCF\n` +
+        `4. **Google Cloud Certified: Professional Cloud Architect** (GCP-PCA)\n` +
+        `5. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
         `6. **AWS Certified Solutions Architect - Associate** (SAA-C03)\n` +
-        `7. **GitHub Certified: Advanced Security** (GHAS)\n` +
-        `8. **GitHub Certified: Actions & CI/CD Automation**\n` +
-        `9. **HashiCorp Certified: Terraform Associate** (003)\n` +
-        `10. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
-        `11. **Microsoft Certified: Azure Developer Associate** (AZ-204)\n` +
-        `12. **Microsoft Certified: Azure Security Engineer Associate** (AZ-500)\n` +
-        `13. **TOGAF 9.2 Certified Enterprise Architect** (The Open Group)\n\n` +
-        `You can explore the full verification details in the **Certifications & Education** section on this site!`;
+        `7. **Alibaba Cloud Associate: Cloud Native** (ACA-CN)\n` +
+        `8. **MTA Program: Technology Architect Associate** (Accenture)\n` +
+        `9. **Microsoft Certified: Azure AI Fundamentals** (AI-900)\n` +
+        `10. **Microsoft Certified: Azure Data Fundamentals** (DP-900)\n` +
+        `11. **Microsoft Certified: Azure Fundamentals** (AZ-900)\n` +
+        `12. **Microsoft Certified: Security, Compliance, and Identity Fundamentals** (SC-900)\n` +
+        `13. **Google Cloud Certified: Cloud Digital Leader** (GCP-CDL)\n\n` +
+        `You can explore the full verification details in the **Certifications & Education** section on this site.`;
     }
     return `Heri Fauzan memegang **13 Sertifikasi Resmi Cloud & Teknologi Internasional**, di antaranya:\n\n` +
-      `1. **Microsoft Certified: DevOps Engineer Expert** (AZ-400)\n` +
-      `2. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
-      `3. **Microsoft Certified: Cybersecurity Architect Expert** (SC-100)\n` +
-      `4. **Certified Kubernetes Administrator (CKA)** - CNCF & Linux Foundation\n` +
-      `5. **Google Cloud Certified: Professional Cloud Architect** (GCP PCA)\n` +
+      `1. **Microsoft Certified: Azure Solutions Architect Expert** (AZ-305)\n` +
+      `2. **Microsoft Certified: Azure DevOps Engineer Expert** (AZ-400)\n` +
+      `3. **CNCF Certified Kubernetes Administrator (CKA)** - Linux Foundation / CNCF\n` +
+      `4. **Google Cloud Certified: Professional Cloud Architect** (GCP-PCA)\n` +
+      `5. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
       `6. **AWS Certified Solutions Architect - Associate** (SAA-C03)\n` +
-      `7. **GitHub Certified: Advanced Security** (GHAS)\n` +
-      `8. **GitHub Certified: Actions & CI/CD Automation**\n` +
-      `9. **HashiCorp Certified: Terraform Associate** (003)\n` +
-      `10. **Microsoft Certified: Azure Administrator Associate** (AZ-104)\n` +
-      `11. **Microsoft Certified: Azure Developer Associate** (AZ-204)\n` +
-      `12. **Microsoft Certified: Azure Security Engineer Associate** (AZ-500)\n` +
-      `13. **TOGAF 9.2 Certified Enterprise Architect** (The Open Group)\n\n` +
+      `7. **Alibaba Cloud Associate: Cloud Native** (ACA-CN)\n` +
+      `8. **MTA Program: Technology Architect Associate** (Accenture)\n` +
+      `9. **Microsoft Certified: Azure AI Fundamentals** (AI-900)\n` +
+      `10. **Microsoft Certified: Azure Data Fundamentals** (DP-900)\n` +
+      `11. **Microsoft Certified: Azure Fundamentals** (AZ-900)\n` +
+      `12. **Microsoft Certified: Security, Compliance, and Identity Fundamentals** (SC-900)\n` +
+      `13. **Google Cloud Certified: Cloud Digital Leader** (GCP-CDL)\n\n` +
       `Detail verifikasi dan badge dapat Anda lihat langsung pada bagian **Sertifikasi & Publikasi** di website ini.`;
   }
 
@@ -186,14 +186,14 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
         `1. **Cloud Architecture**: Microsoft Azure (Expert), AWS, GCP, Hybrid Networking (ExpressRoute, DirectConnect, VPN), FinOps, and Well-Architected Frameworks.\n` +
         `2. **DevOps Tools**: Kubernetes (CKA Certified), Docker & Container Security, GitHub Actions, Azure Pipelines, GitLab CI, Terraform IaC, Ansible, Prometheus, Grafana, SonarQube.\n` +
         `3. **Languages & Frameworks**: C# & .NET Core / ASP.NET, Python (FastAPI/Flask), Java (Spring Boot), TypeScript/React, SQL (PostgreSQL, SQL Server), Bash Scripting.\n` +
-        `4. **Enterprise & Consulting**: TOGAF Architecture Audits, AI-SDLC Enablement, Enterprise CMS (Sitecore & Sitefinity), Corporate Hands-On Training.\n\n` +
+        `4. **Enterprise & Consulting**: Enterprise Architecture Audits, AI-SDLC Enablement, Enterprise CMS (Sitecore & Sitefinity), Corporate Hands-On Training.\n\n` +
         `Explore the **Technical Skills** section for detailed proficiency levels and technology chips!`;
     }
     return `Kompetensi teknis Heri Fauzan dikelompokkan ke dalam 4 pilar utama:\n\n` +
       `1. **Cloud Architecture**: Microsoft Azure (Expert), AWS, GCP, Hybrid Cloud & Networking (ExpressRoute, VPN), FinOps Cost Engineering, dan Well-Architected Assessment.\n` +
       `2. **DevOps Tools**: Kubernetes (CKA Certified), Docker, GitHub Actions, Azure DevOps, GitLab CI, Terraform IaC, Ansible, Prometheus & Grafana, SonarQube.\n` +
       `3. **Languages (Bahasa Pemrograman)**: C# & .NET Core / ASP.NET, Python (FastAPI/Flask), Java (Spring Boot), TypeScript/React, SQL (PostgreSQL, SQL Server), Shell Bash.\n` +
-      `4. **Enterprise & Consulting**: Audit Arsitektur TOGAF, AI-SDLC Developer Enablement, Enterprise CMS (Sitecore/Sitefinity), Pelatihan Korporat & Lab Hands-on.\n\n` +
+      `4. **Enterprise & Consulting**: Audit Arsitektur Enterprise, AI-SDLC Developer Enablement, Enterprise CMS (Sitecore/Sitefinity), Pelatihan Korporat & Lab Hands-on.\n\n` +
       `Silakan cek bagian **Keahlian Teknis & Domain** di halaman untuk melihat meter kemahiran dan tag teknologi.`;
   }
 
@@ -218,7 +218,7 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
     return `Hello! I am Heri's AI Portfolio Assistant. Heri Fauzan is a **Trainer & Information Technology Consultant** and **Cloud Solutions Architect Specialist** with 8+ years of enterprise experience, 13 official certifications, and proven track record across Tier-1 Commercial Banks, National Energy SOEs, Major Telecom Operators, Global Insurers, and Singapore Government Agencies (anonymized per NDA).\n\n` +
       `You can ask me about:\n` +
       `- **Projects & Architecture Case Studies** (Tier-1 Banking, Energy SOE, Islamic Core Banking, Global Insurer)\n` +
-      `- **13 Cloud & Technology Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
+      `- **13 Cloud & Technology Certifications** (Azure Expert, CKA, GCP PCA, AWS SAA)\n` +
       `- **FinOps & Cloud Cost Optimization**\n` +
       `- **Technical Competencies & DevOps Tools**\n` +
       `- **Work History & Education (ITB & Universitas Bakrie)**\n` +
@@ -227,7 +227,7 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
   return `Halo! Saya asisten AI resmi portofolio Heri Fauzan. Ir. Heri Fauzan, S.T., M.M. adalah **Trainer & Information Technology Consultant** serta **Cloud Solutions Architect Specialist** dengan 8+ tahun pengalaman enterprise, 13 sertifikasi internasional, dan portofolio rekayasa arsitektur di Bank BUMN Tier-1, Bank Syariah Terbesar, BUMN Energi Nasional, Operator Telko, Asuransi Global, hingga Badan Otoritas Singapura (disamarkan sesuai NDA).\n\n` +
     `Anda dapat bertanya tentang:\n` +
     `- **Studi Kasus Proyek** (Perbankan Tier-1, BUMN Energi, Core Banking Syariah, Asuransi Global)\n` +
-    `- **13 Sertifikasi Resmi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
+    `- **13 Sertifikasi Resmi** (Azure Expert, CKA, GCP PCA, AWS SAA)\n` +
     `- **FinOps & Penghematan Biaya Cloud**\n` +
     `- **Keahlian Teknis & DevOps Tools**\n` +
     `- **Riwayat Karir & Pendidikan (ITB & Universitas Bakrie)**\n` +

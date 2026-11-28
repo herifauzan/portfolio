@@ -408,7 +408,7 @@ export const projectsData: Project[] = [
       en: "The national banking super app processes millions of daily transactions with intense traffic surges during peak periods, requiring rigorous architecture auditing to ensure seamless cloud transition and zero-failure resilience."
     },
     solution: {
-      id: "Menyusun evaluasi komprehensif berbasis TOGAF dan Cloud Architecture Best Practice, mengidentifikasi bottleneck performa, merumuskan rekomendasi re-arsitektur microservices, dan menyusun peta jalan (roadmap) transformasi digital.",
+      id: "Menyusun evaluasi arsitektur enterprise berbasis Cloud Architecture Best Practice, mengidentifikasi bottleneck performa, merumuskan rekomendasi re-arsitektur microservices, dan menyusun peta jalan (roadmap) transformasi digital.",
       en: "Formulated an enterprise architecture evaluation based on Cloud Best Practices, identified performance bottlenecks, delivered microservice re-architecture recommendations, and established a phased cloud modernization roadmap."
     },
     architectureDetails: {
@@ -514,7 +514,7 @@ export const projectsData: Project[] = [
         description: { id: "Assessment arsitektur skala enterprise nasional", en: "National enterprise architecture advisory engagement" }
       }
     ],
-    techStack: ["Enterprise Architecture", "Banking System Consolidation", "Cloud Readiness", "IT Security Governance", "TOGAF", "K3 Internasional"],
+    techStack: ["Enterprise Architecture", "Banking System Consolidation", "Cloud Readiness", "IT Security Governance", "K3 Internasional"],
     featured: true
   },
   {
@@ -1919,10 +1919,10 @@ export const skillGroupsData: SkillGroup[] = [
         level: 96,
         experienceYears: "8+ thn",
         description: {
-          id: "Technology architecture evaluation (TOGAF), digital modernization roadmap, bank post-merger IT consolidation",
-          en: "Technology architecture evaluation (TOGAF), digital modernization roadmap, bank post-merger IT consolidation"
+          id: "Technology architecture evaluation, digital modernization roadmap, bank post-merger IT consolidation",
+          en: "Technology architecture evaluation, digital modernization roadmap, bank post-merger IT consolidation"
         },
-        tags: ["TOGAF", "Architecture Audit", "IT Governance", "Banking Modernization"]
+        tags: ["Enterprise Architecture", "Architecture Audit", "IT Governance", "Banking Modernization"]
       },
       {
         name: "AI-SDLC & Developer Enablement",
