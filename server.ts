@@ -113,7 +113,7 @@ PENTING: Demi kepatuhan etika profesional dan Non-Disclosure Agreement (NDA), na
 6. PT Walden Global Services (WGS) (2015 - 2017) - Senior Backend Developer & System Specialist
 
 === PENDIDIKAN & AKADEMIK ===
-- Magister Manajemen (M.M.) - Universitas Bina Nusantara (Binus Business School), 2020 - 2022 (IPK: 3.88/4.00)
+- Magister Manajemen (M.M.) - Universitas Bakrie, 2023 - 2025 (Fokus: Strategic Management & Financial Engineering)
 - Sarjana Teknik Elektro / Informatika (S.T.) - Institut Teknologi Bandung (ITB), 2011 - 2015 (Cum Laude)
 - Gelar Profesi Insinyur (Ir.) - Persatuan Insinyur Indonesia (PII)
 
@@ -328,7 +328,7 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
       `- **13 Cloud & Technology Certifications** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
       `- **FinOps & Cloud Cost Optimization**\n` +
       `- **Technical Competencies & DevOps Tools**\n` +
-      `- **Work History & Education (ITB & Binus)**\n` +
+      `- **Work History & Education (ITB & Universitas Bakrie)**\n` +
       `- **Contact Information & Consulting Inquiries**`;
   }
   return `Halo! Saya asisten AI resmi portofolio Heri Fauzan. Ir. Heri Fauzan, S.T., M.M. adalah **Trainer & Information Technology Consultant** serta **Cloud Solutions Architect Specialist** dengan 8+ tahun pengalaman enterprise, 13 sertifikasi internasional, dan portofolio rekayasa arsitektur di Bank BUMN Tier-1, Bank Syariah Terbesar, BUMN Energi Nasional, Operator Telko, Asuransi Global, hingga Badan Otoritas Singapura (disamarkan sesuai NDA).\n\n` +
@@ -337,7 +337,7 @@ function generateLocalKnowledgeReply(query: string, lang: 'id' | 'en'): string {
     `- **13 Sertifikasi Resmi** (Azure Expert, CKA, GCP, AWS, TOGAF)\n` +
     `- **FinOps & Penghematan Biaya Cloud**\n` +
     `- **Keahlian Teknis & DevOps Tools**\n` +
-    `- **Riwayat Karir & Pendidikan (ITB & Binus)**\n` +
+    `- **Riwayat Karir & Pendidikan (ITB & Universitas Bakrie)**\n` +
     `- **Kontak & Kolaborasi Konsultasi**`;
 }
 

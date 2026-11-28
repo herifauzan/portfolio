@@ -135,7 +135,7 @@ export const ArchitectureTerminalPreview: React.FC<ArchitectureTerminalPreviewPr
                 Role: <span className="text-cyan-300 font-semibold">Lead Solutions Architect (Expert)</span> | TOGAF 9.2 Certified
               </p>
               <p className="text-slate-400">
-                Alumni: <span className="text-indigo-300 font-semibold">Institut Teknologi Bandung (ITB)</span> & <span className="text-indigo-300 font-semibold">Binus Business School (M.M.)</span>
+                Alumni: <span className="text-indigo-300 font-semibold">Institut Teknologi Bandung (ITB)</span> & <span className="text-indigo-300 font-semibold">Universitas Bakrie (M.M.)</span>
               </p>
             </div>
 

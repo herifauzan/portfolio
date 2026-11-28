@@ -183,7 +183,7 @@ export const Hero: React.FC<HeroProps> = ({
                 theme === 'dark' ? 'bg-slate-900/80 border-indigo-500/30 text-indigo-300' : 'bg-indigo-50/80 border-indigo-200 text-indigo-700'
               }`}>
                 <Award className="w-3.5 h-3.5 text-indigo-500" />
-                <span>ITB (S.T.) & Binus (M.M.) Alumni</span>
+                <span>ITB (S.T.) & Univ. Bakrie (M.M.) Alumni</span>
               </div>
             </motion.div>
 
