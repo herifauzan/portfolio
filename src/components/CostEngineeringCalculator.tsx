@@ -1,22 +1,11 @@
 import React, { useState } from 'react';
 import { Language, ThemeMode } from '../types';
 import {
-  Calculator,
-  TrendingDown,
-  Server,
-  Zap,
   CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
   Send,
-  HelpCircle,
   Copy,
   Check,
-  Coins,
-  Cpu,
-  Database,
-  HardDrive,
-  Network
+  Coins
 } from 'lucide-react';
 
 interface CostEngineeringCalculatorProps {
@@ -38,15 +27,12 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
   const [workloadType, setWorkloadType] = useState<string>('k8s');
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Conversion rate USD to IDR
   const USD_TO_IDR = 16000;
 
-  // Estimation calculation
   const savingsPercentage = workloadType === 'legacy' ? 0.28 : workloadType === 'k8s' ? 0.24 : 0.18;
   const estimatedMonthlySavingsUSD = Math.round(monthlySpendUSD * savingsPercentage);
   const estimatedAnnualSavingsUSD = estimatedMonthlySavingsUSD * 12;
 
-  // Formatted values based on currency
   const formatCurrency = (amountUSD: number) => {
     if (currency === 'IDR') {
       const amountIDR = amountUSD * USD_TO_IDR;
@@ -70,60 +56,68 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
 
     navigator.clipboard.writeText(summary);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 1800);
     if (onShowToast) {
-      onShowToast(lang === 'id' ? 'Ringkasan estimasi FinOps disalin!' : 'FinOps estimate copied!');
+      onShowToast(lang === 'id' ? 'Ringkasan estimasi FinOps disalin' : 'FinOps estimate copied');
     }
   };
 
   return (
     <section
       id="finops-calculator"
-      className={`py-20 md:py-28 transition-colors ${
-        theme === 'dark' ? 'bg-slate-900/40 text-slate-100' : 'bg-slate-50/90 text-slate-900'
+      className={`section-py transition-colors duration-200 ${
+        theme === 'dark' ? 'bg-[#0c0f16] text-slate-100' : 'bg-white text-slate-900'
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 mb-3">
-            <TrendingDown className="w-3.5 h-3.5" />
-            <span>{lang === 'id' ? 'FinOps & Cost Architecture Tool' : 'FinOps & Cost Engineering Tool'}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        {/* Section Header */}
+        <div className="mb-10 sm:mb-12">
+          <h2 className="text-fluid-section font-semibold">
             {lang === 'id' ? 'Estimator Optimasi Biaya Cloud' : 'Cloud Cost Optimization Estimator'}
           </h2>
-          <p className={`mt-2 text-base ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+          <p className={`mt-2 text-sm sm:text-base max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
             {lang === 'id'
-              ? 'Simulasikan potensi penghematan 15% - 28% anggaran cloud enterprise Anda melalui arsitektur Kubernetes, resource right-sizing, dan best practice FinOps.'
-              : 'Simulate how architectural right-sizing, Kubernetes bin-packing, and FinOps practices can trim 15% - 28% from your enterprise cloud bill.'}
+              ? 'Simulasikan potensi efisiensi 15% hingga 28% anggaran cloud melalui Kubernetes right-sizing dan FinOps governance.'
+              : 'Simulate 15% to 28% cloud spend reduction via Kubernetes right-sizing and FinOps governance.'}
           </p>
         </div>
 
-        {/* Interactive Estimator Card */}
-        <div className={`p-6 sm:p-10 rounded-2xl border ${
-          theme === 'dark'
-            ? 'bg-slate-900/90 border-slate-800 shadow-2xl'
-            : 'bg-white border-slate-200 shadow-lg'
-        }`}>
-          {/* Top Controls: Currency Toggle */}
-          <div className="flex items-center justify-between pb-6 mb-6 border-b border-slate-800/60">
+        {/* Interactive Estimator Ledger */}
+        <div
+          className={`p-5 sm:p-8 rounded-2xl border ${
+            theme === 'dark'
+              ? 'bg-[#0e121a] border-white/[0.08]'
+              : 'bg-slate-50/60 border-slate-200'
+          }`}
+        >
+          {/* Currency Bar */}
+          <div
+            className={`flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b ${
+              theme === 'dark' ? 'border-white/[0.08]' : 'border-slate-200'
+            }`}
+          >
             <div className="flex items-center gap-2">
-              <Coins className="w-4 h-4 text-emerald-400" />
-              <span className="text-xs sm:text-sm font-semibold">
-                {lang === 'id' ? 'Mata Uang Tampilan:' : 'Display Currency:'}
+              <Coins className="w-4 h-4 text-slate-400" strokeWidth={1.75} />
+              <span className="text-xs sm:text-sm font-medium">
+                {lang === 'id' ? 'Mata uang' : 'Display currency'}
               </span>
             </div>
-            <div className={`p-1 rounded-xl border flex items-center ${
-              theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
-            }`}>
+            <div
+              className={`p-1 rounded-lg border flex items-center ${
+                theme === 'dark' ? 'bg-[#090b10] border-white/[0.08]' : 'bg-white border-slate-200'
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => setCurrency('IDR')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`pressable min-h-[36px] px-3 rounded-md text-xs font-medium cursor-pointer ${
                   currency === 'IDR'
-                    ? 'bg-emerald-500 text-slate-950 shadow-xs'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? theme === 'dark'
+                      ? 'bg-cyan-400 text-slate-950 font-semibold'
+                      : 'bg-slate-900 text-white font-semibold'
+                    : theme === 'dark'
+                    ? 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 IDR (Rupiah)
@@ -131,10 +125,14 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
               <button
                 type="button"
                 onClick={() => setCurrency('USD')}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`pressable min-h-[36px] px-3 rounded-md text-xs font-medium cursor-pointer ${
                   currency === 'USD'
-                    ? 'bg-emerald-500 text-slate-950 shadow-xs'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? theme === 'dark'
+                      ? 'bg-cyan-400 text-slate-950 font-semibold'
+                      : 'bg-slate-900 text-white font-semibold'
+                    : theme === 'dark'
+                    ? 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 USD ($)
@@ -142,70 +140,76 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Input Controls (Left Column) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            {/* Input Controls */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Monthly Spend Slider */}
               <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-xs sm:text-sm font-semibold">
-                    {lang === 'id' ? 'Estimasi Pengeluaran Cloud Bulanan' : 'Monthly Cloud Expenditure'}
+                <div className="flex flex-wrap justify-between items-baseline gap-2 mb-2.5">
+                  <label htmlFor="cloud-spend-slider" className="text-xs sm:text-sm font-medium">
+                    {lang === 'id' ? 'Pengeluaran cloud bulanan' : 'Monthly cloud expenditure'}
                   </label>
-                  <span className="text-base font-mono font-bold text-cyan-400">
-                    {formatCurrency(monthlySpendUSD)} / mo
+                  <span className="text-base sm:text-lg font-mono font-semibold tabular-nums text-cyan-500">
+                    {formatCurrency(monthlySpendUSD)} / {lang === 'id' ? 'bln' : 'mo'}
                   </span>
                 </div>
                 <input
+                  id="cloud-spend-slider"
                   type="range"
                   min="2000"
                   max="100000"
                   step="1000"
                   value={monthlySpendUSD}
                   onChange={(e) => setMonthlySpendUSD(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  className="w-full h-2 bg-slate-300 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500"
                 />
-                <div className="flex justify-between text-2xs text-slate-500 mt-1 font-mono">
+                <div className="flex justify-between text-xs text-slate-500 mt-1.5 font-mono tabular-nums">
                   <span>{formatCurrency(2000)}</span>
                   <span>{formatCurrency(50000)}</span>
                   <span>{formatCurrency(100000)}+</span>
                 </div>
               </div>
 
-              {/* Workload Component Breakdown Visualizer */}
-              <div className={`p-4 rounded-xl border ${
-                theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
-              }`}>
-                <div className="text-2xs uppercase tracking-wider font-semibold text-slate-400 mb-2">
-                  {lang === 'id' ? 'Distribusi Komponen Cloud (Tipikal)' : 'Typical Cloud Spend Distribution'}
+              {/* Typical Spend Composition (One Lead Accent + Neutral Ramp) */}
+              <div
+                className={`p-4 rounded-xl border ${
+                  theme === 'dark' ? 'bg-[#090b10] border-white/[0.08]' : 'bg-white border-slate-200'
+                }`}
+              >
+                <div className="text-xs font-medium text-slate-400 mb-2.5">
+                  {lang === 'id' ? 'Distribusi komponen infrastruktur tipikal' : 'Typical infrastructure spend distribution'}
                 </div>
-                <div className="w-full h-3 rounded-full overflow-hidden flex mb-2">
-                  <div className="bg-sky-500 h-full" style={{ width: '45%' }} title="Compute (45%)"></div>
-                  <div className="bg-emerald-500 h-full" style={{ width: '25%' }} title="Database (25%)"></div>
-                  <div className="bg-indigo-500 h-full" style={{ width: '18%' }} title="Storage (18%)"></div>
-                  <div className="bg-amber-500 h-full" style={{ width: '12%' }} title="Networking (12%)"></div>
+                <div className="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5 mb-3">
+                  <div className="bg-cyan-500 h-full" style={{ width: '45%' }} title="Compute 45%" />
+                  <div className="bg-slate-400 dark:bg-slate-500 h-full" style={{ width: '25%' }} title="Database 25%" />
+                  <div className="bg-slate-300 dark:bg-slate-600 h-full" style={{ width: '18%' }} title="Storage 18%" />
+                  <div className="bg-slate-200 dark:bg-slate-700 h-full" style={{ width: '12%' }} title="Network 12%" />
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-2xs font-medium text-slate-400">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono tabular-nums text-slate-400">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-sky-500"></span> Compute (45%)
+                    <span className="w-2 h-2 rounded-full bg-cyan-500 shrink-0" />
+                    <span>Compute 45%</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Database (25%)
+                    <span className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
+                    <span>DB 25%</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-indigo-500"></span> Storage (18%)
+                    <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
+                    <span>Storage 18%</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-500"></span> Network (12%)
+                    <span className="w-2 h-2 rounded-full bg-slate-200 dark:bg-slate-700 shrink-0" />
+                    <span>Net 12%</span>
                   </span>
                 </div>
               </div>
 
-              {/* Cloud Provider Select */}
+              {/* Cloud Provider Select (Responsive 1-col mobile, 3-col sm+) */}
               <div>
-                <label className="block text-xs sm:text-sm font-semibold mb-2">
-                  {lang === 'id' ? 'Penyedia Cloud Utama' : 'Primary Cloud Provider'}
-                </label>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="text-xs sm:text-sm font-medium mb-2">
+                  {lang === 'id' ? 'Penyedia cloud utama' : 'Primary cloud provider'}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
                     { id: 'azure', label: 'Microsoft Azure' },
                     { id: 'aws', label: 'AWS' },
@@ -215,12 +219,14 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
                       key={prov.id}
                       type="button"
                       onClick={() => setCloudProvider(prov.id)}
-                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                      className={`pressable min-h-[44px] px-3 rounded-lg text-xs font-medium border cursor-pointer ${
                         cloudProvider === prov.id
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                          ? theme === 'dark'
+                            ? 'bg-cyan-400 text-slate-950 border-cyan-400 font-semibold'
+                            : 'bg-slate-900 text-white border-slate-900 font-semibold'
                           : theme === 'dark'
-                          ? 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800'
-                          : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
+                          ? 'bg-[#090b10] border-white/[0.08] text-slate-300 hover:bg-slate-800/80'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                       }`}
                     >
                       {prov.label}
@@ -229,12 +235,12 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
                 </div>
               </div>
 
-              {/* Workload Profile */}
+              {/* Workload Profile (Responsive 1-col mobile, 3-col sm+) */}
               <div>
-                <label className="block text-xs sm:text-sm font-semibold mb-2">
-                  {lang === 'id' ? 'Tipe Beban Kerja (Workload Profile)' : 'Workload Profile'}
-                </label>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="text-xs sm:text-sm font-medium mb-2">
+                  {lang === 'id' ? 'Tipe beban kerja' : 'Workload profile'}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
                     { id: 'k8s', label: 'Kubernetes / Microservices' },
                     { id: 'legacy', label: 'Monolith / VM Legacy' },
@@ -244,12 +250,14 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
                       key={workload.id}
                       type="button"
                       onClick={() => setWorkloadType(workload.id)}
-                      className={`py-2 px-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                      className={`pressable min-h-[44px] px-3 rounded-lg text-xs font-medium border cursor-pointer ${
                         workloadType === workload.id
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                          ? theme === 'dark'
+                            ? 'bg-cyan-400 text-slate-950 border-cyan-400 font-semibold'
+                            : 'bg-slate-900 text-white border-slate-900 font-semibold'
                           : theme === 'dark'
-                          ? 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800'
-                          : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
+                          ? 'bg-[#090b10] border-white/[0.08] text-slate-300 hover:bg-slate-800/80'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                       }`}
                     >
                       {workload.label}
@@ -259,49 +267,56 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
               </div>
             </div>
 
-            {/* Output Projection (Right Column) */}
-            <div className={`lg:col-span-5 p-6 sm:p-7 rounded-2xl border flex flex-col justify-between ${
-              theme === 'dark'
-                ? 'bg-slate-950/90 border-slate-800 shadow-xl'
-                : 'bg-slate-50 border-slate-200 shadow-inner'
-            }`}>
+            {/* Output Projection */}
+            <div
+              className={`lg:col-span-5 p-5 sm:p-6 rounded-xl border flex flex-col justify-between ${
+                theme === 'dark'
+                  ? 'bg-[#090b10] border-white/[0.08]'
+                  : 'bg-white border-slate-200'
+              }`}
+            >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>{lang === 'id' ? 'Proyeksi Efisiensi FinOps' : 'FinOps Savings Projection'}</span>
-                  </div>
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    {(savingsPercentage * 100).toFixed(0)}% ROI
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-xs font-medium text-slate-400">
+                    {lang === 'id' ? 'Proyeksi penghematan' : 'Projected savings'}
+                  </span>
+                  <span className="text-xs font-mono font-semibold tabular-nums text-emerald-500">
+                    {(savingsPercentage * 100).toFixed(0)}% efficiency
                   </span>
                 </div>
 
                 <div className="mb-5">
-                  <div className="text-2xl sm:text-4xl font-extrabold text-emerald-400">
+                  <div className="text-2xl sm:text-3xl font-semibold tabular-nums text-emerald-500">
                     {formatCurrency(estimatedMonthlySavingsUSD)}
-                    <span className="text-xs sm:text-sm font-normal text-slate-400"> / bulan</span>
+                    <span className="text-xs sm:text-sm font-normal text-slate-400">
+                      {' '}/ {lang === 'id' ? 'bulan' : 'month'}
+                    </span>
                   </div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-300 mt-1">
-                    ~ {formatCurrency(estimatedAnnualSavingsUSD)} / tahun (Annualized)
+                  <div className="text-xs sm:text-sm font-mono tabular-nums text-slate-400 mt-1">
+                    {formatCurrency(estimatedAnnualSavingsUSD)} / {lang === 'id' ? 'tahun' : 'year'}
                   </div>
                 </div>
 
-                <div className="space-y-2.5 text-xs mb-6 border-t border-slate-800/80 pt-4">
+                <div
+                  className={`space-y-2.5 text-xs mb-6 border-t pt-4 ${
+                    theme === 'dark' ? 'border-white/[0.08]' : 'border-slate-200'
+                  }`}
+                >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Kubernetes CPU/RAM Bin-Packing Optimization</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={1.75} />
+                    <span>Kubernetes CPU &amp; RAM bin-packing</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Reserved & Savings Plans Recommendations</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={1.75} />
+                    <span>Reserved Instances &amp; Savings Plans</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Automated Infracost Checks in GitOps CI/CD</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={1.75} />
+                    <span>Infracost checks in GitOps CI/CD</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Zero Impact on High-Availability (99.99% SLA)</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" strokeWidth={1.75} />
+                    <span>Zero compromise on 99.99% SLA</span>
                   </div>
                 </div>
               </div>
@@ -310,25 +325,37 @@ export const CostEngineeringCalculator: React.FC<CostEngineeringCalculatorProps>
                 <button
                   type="button"
                   onClick={handleCopyEstimate}
-                  className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                  className={`pressable w-full flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg text-xs font-medium border cursor-pointer ${
                     copied
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400'
+                      ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-500'
                       : theme === 'dark'
-                      ? 'border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                      ? 'border-white/[0.1] bg-slate-900 text-slate-200 hover:bg-slate-800'
+                      : 'border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                  <span>{copied ? (lang === 'id' ? 'Ringkasan Disalin!' : 'Estimate Copied!') : (lang === 'id' ? 'Salin Ringkasan Estimasi' : 'Copy Estimate Summary')}</span>
+                  {copied ? <Check className="w-4 h-4 text-emerald-500" strokeWidth={1.75} /> : <Copy className="w-4 h-4" strokeWidth={1.75} />}
+                  <span>
+                    {copied
+                      ? lang === 'id'
+                        ? 'Ringkasan disalin'
+                        : 'Summary copied'
+                      : lang === 'id'
+                      ? 'Salin ringkasan estimasi'
+                      : 'Copy estimate summary'}
+                  </span>
                 </button>
 
                 <button
                   id="request-finops-audit-btn"
                   onClick={onContactClick}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors shadow-md shadow-emerald-500/20 cursor-pointer"
+                  className={`pressable w-full flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer ${
+                    theme === 'dark'
+                      ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white'
+                  }`}
                 >
-                  <Send className="w-4 h-4" />
-                  <span>{lang === 'id' ? 'Ajukan Asesmen Arsitektur FinOps' : 'Request FinOps Architecture Audit'}</span>
+                  <Send className="w-4 h-4" strokeWidth={1.75} />
+                  <span>{lang === 'id' ? 'Ajukan asesmen FinOps' : 'Request FinOps audit'}</span>
                 </button>
               </div>
             </div>

@@ -1,19 +1,7 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { personalInfo } from '../data/portfolioData';
 import { Language, ThemeMode } from '../types';
-import {
-  ArrowRight,
-  ShieldCheck,
-  Server,
-  Terminal,
-  Award,
-  Linkedin,
-  Mail,
-  Layers,
-  Command,
-  Sparkles
-} from 'lucide-react';
 import { ArchitectureTerminalPreview } from './ArchitectureTerminalPreview';
 
 interface HeroProps {
@@ -28,244 +16,171 @@ export const Hero: React.FC<HeroProps> = ({
   lang,
   theme,
   onExploreProjects,
-  onOpenContact,
-  onOpenCommandPalette
+  onOpenContact
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  // Parallax scroll effects linked to viewport scroll
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
+  const ease = [0.23, 1, 0.32, 1] as const;
 
-  const bgGlowY1 = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const bgGlowY2 = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const heroContentY = useTransform(scrollYProgress, [0, 1], [0, 35]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.95], [1, 0.4]);
+  const beatTransition = (delay: number, duration = 0.45) =>
+    shouldReduceMotion
+      ? { duration: 0.2, delay: 0 }
+      : { duration, delay, ease };
 
-  // Staggered entrance animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
+  const riseInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 };
+  const riseSupportInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 };
+  const settleAnimate = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 };
 
   return (
     <section
-      ref={sectionRef}
       id="tentang"
-      className={`relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden transition-colors ${
+      className={`relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-x-clip transition-colors duration-200 ${
         theme === 'dark'
-          ? 'bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950 text-slate-100'
-          : 'bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-900'
+          ? 'bg-[#090b10] text-slate-100'
+          : 'bg-slate-50 text-slate-900'
       }`}
     >
-      {/* Background Ambient Mesh Glow Elements */}
-      <motion.div
-        style={{ y: bgGlowY1 }}
-        className="absolute top-12 left-1/4 -translate-x-1/2 w-[650px] h-[380px] bg-cyan-500/10 dark:bg-cyan-500/8 blur-[130px] pointer-events-none rounded-full"
-      />
-      <motion.div
-        style={{ y: bgGlowY2 }}
-        className="absolute top-32 right-10 w-[500px] h-[350px] bg-blue-600/10 dark:bg-blue-600/8 blur-[120px] pointer-events-none rounded-full"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          style={{ y: heroContentY, opacity: heroOpacity }}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center"
-        >
-          {/* Left Column: Authoritative Executive Pitch */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Status Badge */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Executive & Architectural Identity */}
+          <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start text-left">
+            {/* Lead: Context label + Main Name + Role */}
             <motion.div
-              variants={itemVariants}
-              id="hero-status-badge"
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5 border transition-all ${
-                theme === 'dark'
-                  ? 'bg-slate-900/90 border-slate-800 text-slate-300 shadow-inner'
-                  : 'bg-white border-slate-200 text-slate-700 shadow-xs'
-              }`}
+              initial={riseInitial}
+              animate={settleAnimate}
+              transition={beatTransition(0, 0.45)}
+              className="w-full"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>
-                {lang === 'id'
-                  ? 'Tersedia untuk IT Consulting, Cloud Architecture & Corporate Training'
-                  : 'Available for IT Consulting, Cloud Architecture & Corporate Training'}
-              </span>
-            </motion.div>
+              <div
+                id="hero-status-badge"
+                className={`inline-flex items-center gap-2 font-mono text-xs mb-4 ${
+                  theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
+                }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span>
+                  {lang === 'id'
+                    ? 'Jakarta • Konsultan TI, Arsitektur Cloud & Pelatihan Korporat'
+                    : 'Jakarta • IT Consulting, Cloud Architecture & Corporate Training'}
+                </span>
+              </div>
 
-            {/* Main Title & Degree Titles */}
-            <motion.h1
-              variants={itemVariants}
-              id="hero-name-title"
-              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3"
-            >
-              <span className={theme === 'dark' ? 'text-white' : 'text-slate-900'}>
+              <h1
+                id="hero-name-title"
+                className={`text-fluid-hero font-semibold mb-3 ${
+                  theme === 'dark' ? 'text-slate-50' : 'text-slate-950'
+                }`}
+              >
                 {personalInfo.name}
-              </span>
-            </motion.h1>
+              </h1>
 
-            {/* Subtitle / Role */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-2 mb-4 text-base sm:text-xl font-medium"
-            >
-              <span className="text-cyan-500 dark:text-cyan-400 font-bold">
-                {personalInfo.role[lang]}
-              </span>
-              <span className="text-slate-400 hidden sm:inline">•</span>
-              <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
-                {personalInfo.tagline[lang]}
-              </span>
+              <p className="text-base sm:text-lg font-medium mb-5 leading-snug">
+                <span className={theme === 'dark' ? 'text-cyan-400' : 'text-cyan-700'}>
+                  {personalInfo.role[lang]}
+                </span>
+                <span className={theme === 'dark' ? 'text-slate-600 mx-2' : 'text-slate-300 mx-2'}>
+                  /
+                </span>
+                <span className={theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
+                  {personalInfo.tagline[lang]}
+                </span>
+              </p>
             </motion.div>
 
-            {/* Executive Summary */}
-            <motion.p
-              variants={itemVariants}
-              id="hero-bio-summary"
-              className={`text-sm sm:text-base leading-relaxed mb-6 max-w-2xl font-normal ${
-                theme === 'dark' ? 'text-slate-300' : 'text-slate-600'
-              }`}
-            >
-              {personalInfo.bio[lang]}
-            </motion.p>
-
-            {/* Key Certification Pills */}
+            {/* Support 1: Executive Summary & Quiet Credential Strip */}
             <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-2 mb-8"
-              id="hero-cert-badges"
+              initial={riseSupportInitial}
+              animate={settleAnimate}
+              transition={beatTransition(0.06, 0.4)}
+              className="w-full"
             >
-              <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${
-                theme === 'dark' ? 'bg-slate-900/80 border-blue-500/30 text-blue-300' : 'bg-blue-50/80 border-blue-200 text-blue-700'
-              }`}>
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
-                <span>Azure Solutions Architect Expert</span>
-              </div>
-              <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${
-                theme === 'dark' ? 'bg-slate-900/80 border-cyan-500/30 text-cyan-300' : 'bg-cyan-50/80 border-cyan-200 text-cyan-700'
-              }`}>
-                <Terminal className="w-3.5 h-3.5 text-cyan-500" />
-                <span>DevOps Engineer Expert (AZ-400)</span>
-              </div>
-              <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${
-                theme === 'dark' ? 'bg-slate-900/80 border-teal-500/30 text-teal-300' : 'bg-teal-50/80 border-teal-200 text-teal-700'
-              }`}>
-                <Server className="w-3.5 h-3.5 text-teal-500" />
-                <span>CKA & FinOps Specialist</span>
-              </div>
-              <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${
-                theme === 'dark' ? 'bg-slate-900/80 border-indigo-500/30 text-indigo-300' : 'bg-indigo-50/80 border-indigo-200 text-indigo-700'
-              }`}>
-                <Award className="w-3.5 h-3.5 text-indigo-500" />
-                <span>ITB (S.T.) & Univ. Bakrie (M.M.) Alumni</span>
+              <p
+                id="hero-bio-summary"
+                className={`text-fluid-lead mb-6 max-w-2xl ${
+                  theme === 'dark' ? 'text-slate-300' : 'text-slate-600'
+                }`}
+              >
+                {personalInfo.bio[lang]}
+              </p>
+
+              {/* Single quiet mono credential ledger (no rainbow pill clutter) */}
+              <div
+                id="hero-cert-badges"
+                className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 py-2.5 px-3.5 rounded-lg border font-mono text-xs mb-8 ${
+                  theme === 'dark'
+                    ? 'bg-slate-900/50 border-white/[0.08] text-slate-300'
+                    : 'bg-white border-slate-200 text-slate-700'
+                }`}
+              >
+                <span>Azure Architect Expert</span>
+                <span className={theme === 'dark' ? 'text-slate-700' : 'text-slate-300'}>|</span>
+                <span>DevOps Expert (AZ-400)</span>
+                <span className={theme === 'dark' ? 'text-slate-700' : 'text-slate-300'}>|</span>
+                <span>CKA &amp; FinOps</span>
+                <span className={theme === 'dark' ? 'text-slate-700' : 'text-slate-300'}>|</span>
+                <span>ITB (S.T.) &amp; Univ. Bakrie (M.M.)</span>
               </div>
             </motion.div>
 
-            {/* Action CTAs */}
+            {/* Support 2: Strictly One Primary CTA + One Secondary CTA */}
             <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-3.5 mb-10 w-full"
+              initial={riseSupportInitial}
+              animate={settleAnimate}
+              transition={beatTransition(0.11, 0.36)}
+              className="flex flex-col xs:flex-row sm:flex-row items-stretch xs:items-center gap-3 mb-9 w-full sm:w-auto"
               id="hero-action-buttons"
             >
               <button
                 id="hero-explore-projects-btn"
                 onClick={onExploreProjects}
-                className="flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 cursor-pointer group"
+                className={`pressable h-11 sm:h-12 px-6 rounded-lg font-semibold text-sm flex items-center justify-center cursor-pointer ${
+                  theme === 'dark'
+                    ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white'
+                }`}
               >
-                <Layers className="w-4 h-4 transition-transform group-hover:scale-110" />
-                <span>{lang === 'id' ? 'Lihat Portofolio Proyek' : 'Explore Portfolio Projects'}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                {lang === 'id' ? 'Lihat portofolio proyek' : 'Explore portfolio projects'}
               </button>
 
               <button
                 id="hero-contact-btn"
                 onClick={onOpenContact}
-                className={`flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 cursor-pointer ${
+                className={`pressable h-11 sm:h-12 px-5 rounded-lg font-medium text-sm border flex items-center justify-center cursor-pointer ${
                   theme === 'dark'
-                    ? 'border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-white hover:border-slate-600'
-                    : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800 hover:border-slate-400 shadow-xs'
+                    ? 'border-white/[0.12] bg-slate-900/80 hover:bg-slate-800 text-slate-100'
+                    : 'border-slate-300 bg-white hover:bg-slate-100 text-slate-800'
                 }`}
               >
-                <Mail className="w-4 h-4 text-cyan-500" />
-                <span>{lang === 'id' ? 'Konsultasi & Kontak' : 'Get in Touch'}</span>
+                {lang === 'id' ? 'Jadwalkan konsultasi' : 'Schedule consultation'}
               </button>
-
-              {onOpenCommandPalette && (
-                <button
-                  onClick={onOpenCommandPalette}
-                  className={`hidden sm:flex items-center gap-2 px-4 py-3.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                    theme === 'dark'
-                      ? 'border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:border-slate-700'
-                      : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-xs'
-                  }`}
-                  title="Search & Quick Actions (Ctrl+K)"
-                >
-                  <Command className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Cmd+K</span>
-                </button>
-              )}
-
-              <a
-                id="hero-linkedin-btn"
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`p-3.5 rounded-xl border transition-colors ${
-                  theme === 'dark'
-                    ? 'border-slate-800 bg-slate-900/60 text-slate-300 hover:text-white hover:border-slate-700'
-                    : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-xs'
-                }`}
-                title="LinkedIn Profile"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
             </motion.div>
 
-            {/* Quick Metrics Grid */}
+            {/* Support 3: Shared Ledger Metrics Strip (Tabular Numbers) */}
             <motion.div
-              variants={itemVariants}
+              initial={riseSupportInitial}
+              animate={settleAnimate}
+              transition={beatTransition(0.15, 0.36)}
               id="hero-metrics-grid"
-              className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl"
+              className={`w-full grid grid-cols-2 sm:grid-cols-4 rounded-xl border overflow-hidden divide-y sm:divide-y-0 sm:divide-x ${
+                theme === 'dark'
+                  ? 'bg-[#0e121a] border-white/[0.08] divide-white/[0.08]'
+                  : 'bg-white border-slate-200 divide-slate-200'
+              }`}
             >
               {personalInfo.stats.map((stat, idx) => (
-                <div
-                  key={idx}
-                  className={`p-3.5 rounded-xl border transition-all text-left ${
-                    theme === 'dark'
-                      ? 'bg-slate-900/40 border-slate-800/80 hover:border-slate-700'
-                      : 'bg-white border-slate-200/80 hover:border-slate-300 shadow-xs'
-                  }`}
-                >
-                  <div className="text-xl sm:text-2xl font-extrabold text-cyan-500 dark:text-cyan-400 mb-0.5">
+                <div key={idx} className="p-4 text-left">
+                  <div
+                    className={`text-2xl font-semibold tabular-nums tracking-tight mb-1 ${
+                      idx === 2
+                        ? 'text-emerald-500'
+                        : theme === 'dark'
+                        ? 'text-slate-50'
+                        : 'text-slate-900'
+                    }`}
+                  >
                     {stat.value}
                   </div>
-                  <div className={`text-2xs font-medium ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                  <div className={`text-xs leading-snug ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
                     {stat.label[lang]}
                   </div>
                 </div>
@@ -273,11 +188,16 @@ export const Hero: React.FC<HeroProps> = ({
             </motion.div>
           </div>
 
-          {/* Right Column: Interactive Architecture Terminal Cockpit */}
-          <div className="lg:col-span-5 w-full">
+          {/* Right Column: Interactive Architecture Telemetry Console */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={settleAnimate}
+            transition={beatTransition(0.14, 0.45)}
+            className="lg:col-span-6 xl:col-span-5 w-full"
+          >
             <ArchitectureTerminalPreview lang={lang} theme={theme} />
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

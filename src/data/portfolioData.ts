@@ -681,8 +681,8 @@ export const projectsData: Project[] = [
       ],
       highlights: [
         {
-          id: "Migrasi tenant Azure dan modernisasi microservices sukses tanpa interupsi operasional logistik.",
-          en: "Seamless tenant migration and AKS adoption with zero logistics operational interruption."
+          id: "Migrasi tenant Azure dan modernisasi microservices selesai tanpa interupsi operasional logistik.",
+          en: "Completed tenant migration and AKS rollout with zero logistics operational interruption."
         }
       ]
     },
@@ -806,8 +806,8 @@ export const projectsData: Project[] = [
       ],
       highlights: [
         {
-          id: "Peningkatan responsivitas portal obligasi pasar modal untuk stakeholder pasar modal Indonesia.",
-          en: "Enhanced data responsiveness for capital market participants and institutional stakeholders."
+          id: "Waktu muat portal obligasi turun drastis bagi pelaku dan pemangku kepentingan pasar modal Indonesia.",
+          en: "Reduced query latency on the capital market bond portal for institutional stakeholders."
         }
       ]
     },

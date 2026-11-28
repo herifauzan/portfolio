@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ClientTrustBar } from './components/ClientTrustBar';
@@ -19,9 +20,14 @@ import { ToastProvider, useToast } from './components/Toast';
 import { useDocumentMetadata } from './hooks/useDocumentMetadata';
 import { Language, ThemeMode, Project } from './types';
 
-function PortfolioApp() {
+function PortfolioApp({
+  theme,
+  setTheme
+}: {
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+}) {
   const [lang, setLang] = useState<Language>('id');
-  const [theme, setTheme] = useState<ThemeMode>('dark');
   const [activeSection, setActiveSection] = useState<string>('tentang');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
@@ -202,8 +208,10 @@ function PortfolioApp() {
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>('dark');
   return (
-    <ToastProvider theme={theme}>
-      <PortfolioApp />
-    </ToastProvider>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
+      <ToastProvider theme={theme}>
+        <PortfolioApp theme={theme} setTheme={setTheme} />
+      </ToastProvider>
+    </MotionConfig>
   );
 }

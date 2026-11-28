@@ -1,12 +1,81 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xs: 30rem;
+}
 
 @layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  :root {
+    /* Motion curves (Emil Kowalski design engineering tokens) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Fluid typography scale (mobile-first clamp) */
+    --text-hero: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+    --text-section: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    --text-lead: clamp(0.9375rem, 0.875rem + 0.3vw, 1.125rem);
+
+    /* Responsive section rhythm (4px grid) */
+    --space-section-y: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
   }
-  
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Tabular numbers utility for metrics, telemetry, and FinOps ledger */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid typographic classes */
+.text-fluid-hero {
+  font-size: var(--text-hero);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.text-fluid-section {
+  font-size: var(--text-section);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text-fluid-lead {
+  font-size: var(--text-lead);
+  line-height: 1.65;
+}
+
+.section-py {
+  padding-block: var(--space-section-y);
+}
+
+/* Tactile press feedback (composited transform only) */
+.pressable {
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Hover surface transitions gated to pointer: fine devices to prevent sticky mobile hovers */
+@media (hover: hover) and (pointer: fine) {
+  .hover-card-surface {
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
 }
 
@@ -29,11 +98,23 @@
   background: rgba(148, 163, 184, 0.45);
 }
 
-@keyframes pulse-subtle {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.02); }
+/* Hide horizontal scrollbar on filter strips while preserving scroll */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 4s ease-in-out infinite;
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessibility: tone down motion while keeping comprehension transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
 }

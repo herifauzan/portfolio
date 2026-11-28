@@ -8,9 +8,7 @@ import {
   Send,
   Check,
   Copy,
-  ExternalLink,
-  MessageSquare,
-  Sparkles
+  ExternalLink
 } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -34,19 +32,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 3000);
+    setTimeout(() => setCopiedEmail(false), 2400);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    // Construct mailto link
     const subject = encodeURIComponent(`[Konsultasi IT] ${formData.topic.toUpperCase()} - ${formData.name}`);
     const body = encodeURIComponent(
       `Halo Ir. Heri Fauzan,\n\nNama: ${formData.name}\nEmail: ${formData.email}\nTopik: ${formData.topic}\n\nPesan:\n${formData.message}`
     );
-    
+
     setIsSubmitted(true);
     window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, '_blank');
   };
@@ -54,46 +51,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section
       id="kontak"
-      className={`py-20 md:py-28 transition-colors ${
-        theme === 'dark' ? 'bg-slate-900/60 text-slate-100' : 'bg-white text-slate-900'
+      className={`section-py transition-colors duration-200 ${
+        theme === 'dark' ? 'bg-[#0c0f16] text-slate-100' : 'bg-white text-slate-900'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-cyan-500 bg-cyan-500/10 border border-cyan-500/20 mb-3">
-            <Send className="w-3.5 h-3.5" />
-            <span>{lang === 'id' ? 'Mari Berdiskusi' : 'Get In Touch'}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        <div className="mb-10 sm:mb-12">
+          <h2 className="text-fluid-section font-semibold">
             {lang === 'id' ? 'Hubungi Konsultan TI' : 'Contact IT Consultant'}
           </h2>
-          <p className={`mt-2 text-base ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+          <p className={`mt-2 text-sm sm:text-base max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
             {lang === 'id'
-              ? 'Tersedia untuk konsultasi arsitektur cloud, asesmen teknologi perbankan & fintech, FinOps cost audit, serta corporate training.'
-              : 'Available for enterprise cloud architecture advisory, FinOps cost reviews, Kubernetes migrations, and executive technical training.'}
+              ? 'Konsultasi arsitektur cloud, asesmen teknologi perbankan, audit biaya FinOps, dan pelatihan korporat.'
+              : 'Available for cloud architecture advisory, FinOps reviews, Kubernetes migrations, and corporate training.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Cards: Direct Channels */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-4">
-            {/* Primary Email Card */}
-            <div className={`p-5 rounded-2xl border transition-all ${
-              theme === 'dark' ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-2xs'
-            }`}>
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
+            <div
+              className={`p-5 rounded-xl border ${
+                theme === 'dark' ? 'bg-[#0e121a] border-white/[0.08]' : 'bg-slate-50 border-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-5 h-5 text-slate-400 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
                     <div className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                      {lang === 'id' ? 'Email Utama (Outlook)' : 'Primary Email (Outlook)'}
+                      {lang === 'id' ? 'Email utama (Outlook)' : 'Primary email (Outlook)'}
                     </div>
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-cyan-500 transition-colors"
+                      className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 hover:text-cyan-500 transition-colors truncate block"
                     >
                       {personalInfo.email}
                     </a>
@@ -102,41 +93,45 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <button
                   id="copy-email-btn"
+                  type="button"
                   onClick={handleCopyEmail}
-                  className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                  className={`pressable h-10 w-10 flex items-center justify-center rounded-lg border shrink-0 cursor-pointer ${
                     theme === 'dark'
-                      ? 'border-slate-800 bg-slate-900 text-slate-300 hover:text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 shadow-2xs'
+                      ? 'border-white/[0.1] bg-[#090b10] text-slate-300 hover:text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
-                  title="Copy email to clipboard"
+                  aria-label="Copy email address"
+                  title="Copy email"
                 >
-                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                  {copiedEmail ? (
+                    <Check className="w-4 h-4 text-emerald-500" strokeWidth={1.75} />
+                  ) : (
+                    <Copy className="w-4 h-4" strokeWidth={1.75} />
+                  )}
                 </button>
               </div>
               {copiedEmail && (
-                <div className="text-xs text-emerald-500 font-medium mt-2 flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" />
-                  <span>{lang === 'id' ? 'Alamat email berhasil disalin!' : 'Email address copied!'}</span>
+                <div className="text-xs text-emerald-500 font-medium mt-2">
+                  {lang === 'id' ? 'Alamat email disalin' : 'Email copied'}
                 </div>
               )}
             </div>
 
-            {/* Secondary Email Card (Gmail) */}
-            <div className={`p-5 rounded-2xl border transition-all ${
-              theme === 'dark' ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-2xs'
-            }`}>
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
+            <div
+              className={`p-5 rounded-xl border ${
+                theme === 'dark' ? 'bg-[#0e121a] border-white/[0.08]' : 'bg-slate-50 border-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-5 h-5 text-slate-400 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
                     <div className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                      {lang === 'id' ? 'Email Alternatif (Gmail)' : 'Alternative Email (Gmail)'}
+                      {lang === 'id' ? 'Email alternatif (Gmail)' : 'Alternative email (Gmail)'}
                     </div>
                     <a
                       href={`mailto:${personalInfo.secondaryEmail}`}
-                      className="text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-blue-500 transition-colors"
+                      className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 hover:text-cyan-500 transition-colors truncate block"
                     >
                       {personalInfo.secondaryEmail}
                     </a>
@@ -145,33 +140,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <a
                   href={`mailto:${personalInfo.secondaryEmail}`}
-                  className={`p-2 rounded-lg border flex items-center gap-1 text-xs font-semibold ${
+                  className={`pressable h-10 px-3 rounded-lg border flex items-center gap-1.5 text-xs font-medium shrink-0 ${
                     theme === 'dark'
-                      ? 'border-slate-800 bg-slate-900 text-blue-400 hover:text-blue-300'
-                      : 'border-slate-300 bg-white text-blue-700 hover:bg-slate-100 shadow-2xs'
+                      ? 'border-white/[0.1] bg-[#090b10] text-slate-200 hover:text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
-                  title="Send to Gmail"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{lang === 'id' ? 'Kirim' : 'Send'}</span>
+                  <Send className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>{lang === 'id' ? 'Kirim' : 'Email'}</span>
                 </a>
               </div>
             </div>
 
-            {/* LinkedIn Card */}
-            <div className={`p-5 rounded-2xl border transition-all ${
-              theme === 'dark' ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-2xs'
-            }`}>
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                    <Linkedin className="w-5 h-5" />
-                  </div>
-                  <div>
+            <div
+              className={`p-5 rounded-xl border ${
+                theme === 'dark' ? 'bg-[#0e121a] border-white/[0.08]' : 'bg-slate-50 border-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Linkedin className="w-5 h-5 text-slate-400 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
                     <div className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                      LinkedIn Profile
+                      LinkedIn
                     </div>
-                    <div className="text-sm font-bold text-slate-900 dark:text-white">
+                    <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                       in/{personalInfo.linkedinHandle}
                     </div>
                   </div>
@@ -182,46 +175,52 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className={`p-2 rounded-lg border flex items-center gap-1 text-xs font-semibold ${
+                  className={`pressable h-10 px-3 rounded-lg border flex items-center gap-1.5 text-xs font-medium shrink-0 ${
                     theme === 'dark'
-                      ? 'border-slate-800 bg-slate-900 text-blue-400 hover:text-blue-300'
-                      : 'border-slate-300 bg-white text-blue-700 hover:bg-slate-100 shadow-2xs'
+                      ? 'border-white/[0.1] bg-[#090b10] text-slate-200 hover:text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Kunjungi</span>
+                  <span>{lang === 'id' ? 'Profil' : 'Profile'}</span>
+                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </a>
               </div>
             </div>
 
-            {/* Location Badge */}
-            <div className={`p-4 rounded-xl border flex items-center gap-3 text-xs ${
-              theme === 'dark' ? 'bg-slate-950/40 border-slate-800/60 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
-            }`}>
-              <MapPin className="w-4 h-4 text-cyan-500 shrink-0" />
-              <span>{lang === 'id' ? 'Berdomisili di Area DKI Jakarta, Indonesia (Tersedia Hybrid & Remote)' : 'Based in DKI Jakarta, Indonesia (Available for Hybrid & Remote Consulting)'}</span>
+            <div
+              className={`p-4 rounded-xl border flex items-center gap-3 text-xs ${
+                theme === 'dark' ? 'bg-[#090b10] border-white/[0.06] text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'
+              }`}
+            >
+              <MapPin className="w-4 h-4 text-cyan-500 shrink-0" strokeWidth={1.75} />
+              <span>
+                {lang === 'id'
+                  ? 'DKI Jakarta, Indonesia • Tersedia untuk konsultasi hybrid dan remote'
+                  : 'DKI Jakarta, Indonesia • Available for hybrid and remote engagements'}
+              </span>
             </div>
           </div>
 
-          {/* Right Column: Direct Consultation Form */}
-          <div className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border ${
-            theme === 'dark' ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-sm'
-          }`}>
-            <h3 className="text-lg font-bold tracking-tight mb-2 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-cyan-500" />
-              <span>{lang === 'id' ? 'Formulir Diskusi & Konsultasi' : 'Consultation Inquiry Form'}</span>
+          {/* Direct Consultation Form */}
+          <div
+            className={`lg:col-span-7 p-5 sm:p-7 rounded-xl border ${
+              theme === 'dark' ? 'bg-[#0e121a] border-white/[0.08]' : 'bg-slate-50 border-slate-200'
+            }`}
+          >
+            <h3 className="text-base sm:text-lg font-semibold mb-1.5">
+              {lang === 'id' ? 'Formulir konsultasi' : 'Consultation inquiry'}
             </h3>
             <p className={`text-xs sm:text-sm mb-6 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
               {lang === 'id'
-                ? 'Kirimkan rincian kebutuhan arsitektur cloud atau agenda training organisasi Anda.'
-                : 'Send your project scope, architecture assessment query, or corporate training agenda.'}
+                ? 'Sertakan ringkasan kebutuhan infrastruktur atau jadwal pelatihan organisasi.'
+                : 'Share your infrastructure scope or corporate training schedule.'}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4" id="consultation-form">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5">
-                    {lang === 'id' ? 'Nama Lengkap *' : 'Full Name *'}
+                  <label htmlFor="contact-form-name" className="block text-xs font-medium mb-1.5">
+                    {lang === 'id' ? 'Nama lengkap' : 'Full name'}
                   </label>
                   <input
                     id="contact-form-name"
@@ -229,18 +228,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. John Doe"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
+                    className={`w-full h-11 px-3.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                       theme === 'dark'
-                        ? 'bg-slate-900 border-slate-800 text-slate-200 placeholder:text-slate-600'
-                        : 'bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 shadow-2xs'
+                        ? 'bg-[#090b10] border-white/[0.1] text-slate-200'
+                        : 'bg-white border-slate-200 text-slate-800'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5">
-                    {lang === 'id' ? 'Alamat Email *' : 'Email Address *'}
+                  <label htmlFor="contact-form-email" className="block text-xs font-medium mb-1.5">
+                    {lang === 'id' ? 'Alamat email' : 'Email address'}
                   </label>
                   <input
                     id="contact-form-email"
@@ -249,41 +247,41 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
+                    className={`w-full h-11 px-3.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
                       theme === 'dark'
-                        ? 'bg-slate-900 border-slate-800 text-slate-200 placeholder:text-slate-600'
-                        : 'bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 shadow-2xs'
+                        ? 'bg-[#090b10] border-white/[0.1] text-slate-200 placeholder:text-slate-600'
+                        : 'bg-white border-slate-200 text-slate-800 placeholder:text-slate-400'
                     }`}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1.5">
-                  {lang === 'id' ? 'Topik Konsultasi' : 'Consulting Topic'}
+                <label htmlFor="contact-form-topic" className="block text-xs font-medium mb-1.5">
+                  {lang === 'id' ? 'Topik konsultasi' : 'Consulting topic'}
                 </label>
                 <select
                   id="contact-form-topic"
                   value={formData.topic}
                   onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer ${
+                  className={`w-full h-11 px-3.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer ${
                     theme === 'dark'
-                      ? 'bg-slate-900 border-slate-800 text-slate-200'
-                      : 'bg-white border-slate-200 text-slate-800 shadow-2xs'
+                      ? 'bg-[#090b10] border-white/[0.1] text-slate-200'
+                      : 'bg-white border-slate-200 text-slate-800'
                   }`}
                 >
-                  <option value="cloud-architecture">Cloud Architecture & Multi-Cloud Assessment (Azure/AWS)</option>
-                  <option value="kubernetes-devops">Kubernetes Orchestration & CI/CD Pipeline Modernization</option>
-                  <option value="finops-cost-audit">FinOps & Cloud Cost Optimization (15-25% Reduction)</option>
-                  <option value="banking-tech-review">Banking & Financial Services Architecture Review</option>
-                  <option value="corporate-training">Corporate DevOps / Kubernetes Technical Training</option>
-                  <option value="other-consulting">General IT Consulting / Other</option>
+                  <option value="cloud-architecture">Cloud Architecture &amp; Multi-Cloud Assessment (Azure/AWS)</option>
+                  <option value="kubernetes-devops">Kubernetes Orchestration &amp; CI/CD Modernization</option>
+                  <option value="finops-cost-audit">FinOps &amp; Cloud Cost Optimization (15-25%)</option>
+                  <option value="banking-tech-review">Banking &amp; Financial Services Architecture Review</option>
+                  <option value="corporate-training">Corporate DevOps / Kubernetes Training</option>
+                  <option value="other-consulting">General IT Consulting</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1.5">
-                  {lang === 'id' ? 'Pesan / Keterangan Proyek *' : 'Message / Project Scope *'}
+                <label htmlFor="contact-form-message" className="block text-xs font-medium mb-1.5">
+                  {lang === 'id' ? 'Keterangan proyek' : 'Project scope'}
                 </label>
                 <textarea
                   id="contact-form-message"
@@ -291,11 +289,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder={lang === 'id' ? 'Ceritakan tantangan teknologi atau kebutuhan proyek Anda...' : 'Tell me about your infrastructure challenges or project scope...'}
-                  className={`w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 resize-none ${
+                  className={`w-full px-3.5 py-2.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-cyan-500 resize-none ${
                     theme === 'dark'
-                      ? 'bg-slate-900 border-slate-800 text-slate-200 placeholder:text-slate-600'
-                      : 'bg-white border-slate-200 text-slate-800 placeholder:text-slate-400 shadow-2xs'
+                      ? 'bg-[#090b10] border-white/[0.1] text-slate-200'
+                      : 'bg-white border-slate-200 text-slate-800'
                   }`}
                 />
               </div>
@@ -303,19 +300,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               <button
                 id="contact-submit-btn"
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors shadow-md shadow-cyan-500/20 cursor-pointer"
+                className={`pressable w-full flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg text-sm font-semibold cursor-pointer ${
+                  theme === 'dark'
+                    ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white'
+                }`}
               >
-                <Send className="w-4 h-4" />
-                <span>{lang === 'id' ? 'Kirim Pesan Konsultasi' : 'Send Consultation Inquiry'}</span>
+                <Send className="w-4 h-4" strokeWidth={1.75} />
+                <span>{lang === 'id' ? 'Kirim draf email konsultasi' : 'Open email draft'}</span>
               </button>
 
               {isSubmitted && (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs flex items-center gap-2">
-                  <Check className="w-4 h-4 shrink-0" />
+                <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs flex items-center gap-2">
+                  <Check className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                   <span>
                     {lang === 'id'
-                      ? 'Klien email Anda telah dibuka dengan draf pesan siap dikirim.'
-                      : 'Your email client has opened with the message draft ready to send.'}
+                      ? 'Aplikasi email dibuka dengan draf pesan.'
+                      : 'Your email client opened with the message draft.'}
                   </span>
                 </div>
               )}
