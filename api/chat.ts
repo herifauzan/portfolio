@@ -1,6 +1,14 @@
 import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
 
+// Ordered from lowest cost per token to verified active fallback
+const CHAT_MODEL_CHAIN = [
+  'gemini-2.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+] as const;
+
 let aiClient: GoogleGenAI | null = null;
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -272,19 +280,41 @@ export default async function handler(req: any, res: any) {
         parts: [{ text: message }],
       });
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: formattedContents,
-        config: {
-          systemInstruction: HERRY_SYSTEM_INSTRUCTION + `\nPrefered language for this session: ${lang === 'en' ? 'English' : 'Bahasa Indonesia'}.`,
-          temperature: 0.7,
-        },
-      });
+      const systemInstruction = HERRY_SYSTEM_INSTRUCTION + `\nPreferred language for this session: ${lang === 'en' ? 'English' : 'Bahasa Indonesia'}.`;
 
-      const text = response.text || '';
+      for (const model of CHAT_MODEL_CHAIN) {
+        try {
+          const response = await ai.models.generateContent({
+            model,
+            contents: formattedContents,
+            config: {
+              systemInstruction,
+              temperature: 0.7,
+            },
+          });
+
+          const text = response.text?.trim() || '';
+          if (text) {
+            return res.status(200).json({
+              reply: text,
+              source: model,
+            });
+          }
+        } catch (modelError: any) {
+          const status = modelError?.status || modelError?.code;
+          console.warn(`Gemini model "${model}" failed (${status ?? 'unknown'}):`, modelError?.message || modelError);
+          // Fail fast on authentication/permission errors instead of retrying every model
+          if (status === 401 || status === 403 || /API_KEY_INVALID/i.test(String(modelError?.message || ''))) {
+            break;
+          }
+        }
+      }
+
+      const fallbackAnswer = generateLocalKnowledgeReply(message, lang);
       return res.status(200).json({
-        reply: text,
-        source: 'gemini-flash',
+        reply: fallbackAnswer,
+        source: 'fallback-engine',
+        note: 'Processed via local high-fidelity knowledge engine',
       });
     }
 
