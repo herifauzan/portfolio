@@ -25,4 +25,5 @@ Mengadopsi **Opsi 2**:
 
 ## Konsekuensi
 - Setiap perubahan pada PR maupun push terverifikasi otomatis terhadap tipe TypeScript, integritas data, kepatuhan NDA/kredensial, secret scan, kualitas UI/animasi, dan build produksi.
-- Review AI mendalam otomatis aktif begitu secret `GEMINI_API_KEY` ditambahkan di GitHub Repository Secrets.
+- **Update (2026-12-28):** Repository telah berstatus **Public**, secret `GEMINI_API_KEY` telah terpasang untuk review dan triage berbasis **Gemini 2.5 Flash**, serta **Branch Protection** pada `main` (required PR, required status checks, conversation resolution, no force push/deletion), `allow_auto_merge`, dan `delete_branch_on_merge` telah aktif.
+- Untuk solo maintainer, `required_approving_review_count` disetel `0` agar tidak mengunci merge sendiri (dapat dinaikkan ke `1` ketika berkolaborasi dengan tim).
