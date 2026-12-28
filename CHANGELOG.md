@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/herifauzan/portfolio/compare/v0.1.2...v0.1.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **api:** use cheapest active Gemini Flash-Lite chat model with fallback ([#14](https://github.com/herifauzan/portfolio/issues/14)) ([7f33991](https://github.com/herifauzan/portfolio/commit/7f33991fc841ff0560ac134c4c6bd6329aac1133))
+
 ## [0.1.2](https://github.com/herifauzan/portfolio/compare/v0.1.1...v0.1.2) (2026-12-28)
 
 
