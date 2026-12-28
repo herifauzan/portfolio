@@ -1,0 +1,122 @@
+name: AI Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    name: Auto-Label & SDLC Kickoff Checklist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Classify issue and post SDLC checklist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPO: ${{ github.repository }}
+        run: |
+          node --input-type=module <<'EOF'
+          const {
+            GITHUB_TOKEN,
+            GEMINI_API_KEY,
+            ISSUE_NUMBER,
+            ISSUE_TITLE = '',
+            ISSUE_BODY = '',
+            REPO
+          } = process.env;
+
+          const text = `${ISSUE_TITLE}\n${ISSUE_BODY}`.toLowerCase();
+          const labels = new Set(['needs-triage']);
+
+          let branchPrefix = 'feat';
+          if (/\b(bug|fix|error|broken|crash|overflow|rusak)\b/.test(text)) {
+            labels.add('bug');
+            branchPrefix = 'fix';
+          } else if (/\b(adr|rfc|architecture|arsitektur|design)\b/.test(text)) {
+            labels.add('architecture');
+            labels.add('sdlc:design');
+            branchPrefix = 'docs';
+          } else if (/\b(content|konten|sertifikasi|pendidikan|proyek|project|cv|resume)\b/.test(text)) {
+            labels.add('content');
+            branchPrefix = 'chore';
+          } else {
+            labels.add('enhancement');
+            labels.add('sdlc:plan');
+          }
+
+          if (/\b(api|chatbot|gemini|server\.ts|backend)\b/.test(text)) labels.add('area:backend');
+          if (/\b(ui|ux|css|tailwind|mobile|responsive|animasi|navbar|hero)\b/.test(text)) labels.add('area:frontend');
+          if (/\b(workflow|github action|ci|cd|dependabot|vercel|sdlc)\b/.test(text)) labels.add('area:devops');
+          if (/\b(portfoliodata|data|sertifikasi|klien|nda)\b/.test(text)) labels.add('area:data');
+
+          const headers = {
+            Authorization: `Bearer ${GITHUB_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': 'application/json'
+          };
+
+          await fetch(`https://api.github.com/repos/${REPO}/issues/${ISSUE_NUMBER}/labels`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ labels: [...labels] })
+          });
+
+          let aiBreakdown = '';
+          if (GEMINI_API_KEY) {
+            try {
+              const prompt = [
+                'Buatkan saran ringkas langkah implementasi AI SDLC (maksimal 5 bullet) dalam Bahasa Indonesia untuk issue pada repo portfolio React/Vite/Tailwind/Express/Vercel.',
+                `Title: ${ISSUE_TITLE}`,
+                `Body:\n${ISSUE_BODY.slice(0, 4000)}`
+              ].join('\n');
+
+              const res = await fetch(
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+                {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'x-goog-api-key': GEMINI_API_KEY
+                  },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.2 }
+                  })
+                }
+              );
+              if (res.ok) {
+                const json = await res.json();
+                const textOut = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (textOut) {
+                  aiBreakdown = `\n### Saran AI Triage\n${textOut}\n`;
+                }
+              }
+            } catch (err) {
+              console.warn('Gemini triage skipped:', err.message);
+            }
+          }
+
+          const body = [
+            '### AI SDLC Issue Kickoff',
+            `Issue ini telah diklasifikasikan otomatis dengan label: ${[...labels].map((l) => `\`${l}\``).join(', ')}.`,
+            '',
+            `- **Branch yang disarankan:** \`${branchPrefix}/issue-${ISSUE_NUMBER}\``,
+            '- **Verifikasi sebelum PR:** jalankan `npm run verify`',
+            '- **Kepatuhan:** pastikan tidak ada nama klien asli (NDA) maupun secret yang ikut ter-commit.',
+            aiBreakdown
+          ].join('\n');
+
+          await fetch(`https://api.github.com/repos/${REPO}/issues/${ISSUE_NUMBER}/comments`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ body })
+          });
+          EOF

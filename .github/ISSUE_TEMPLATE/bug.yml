@@ -1,0 +1,48 @@
+name: Bug Report
+description: Laporkan bug tampilan, fungsionalitas, chatbot, atau responsivitas.
+title: "fix: "
+labels: ["bug", "sdlc:plan", "needs-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi Bug
+      placeholder: Jelaskan apa yang terjadi secara singkat dan jelas.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah Reproduksi
+      value: |
+        1. Buka halaman ...
+        2. Klik / ubah ...
+        3. Lihat error / perilaku tidak sesuai
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Perilaku yang Diharapkan
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Lingkungan / Viewport
+      multiple: true
+      options:
+        - Production (Vercel)
+        - Local Dev (localhost:3000)
+        - Desktop (>= 1024px)
+        - Tablet (768px)
+        - Mobile (<= 480px)
+        - Dark Mode
+        - Light Mode
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log Error / Screenshot (Opsional)
+      render: shell

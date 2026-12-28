@@ -1,0 +1,198 @@
+name: AI SDLC PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ai-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ai-review:
+    name: Automated AI & Static PR Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate SDLC review comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+
+          const marker = '<!-- ai-sdlc-review -->';
+          const {
+            GITHUB_TOKEN,
+            GEMINI_API_KEY,
+            PR_NUMBER,
+            PR_TITLE,
+            PR_BODY,
+            BASE_SHA,
+            HEAD_SHA,
+            REPO
+          } = process.env;
+
+          const changedFiles = execFileSync(
+            'git',
+            ['diff', '--name-only', `${BASE_SHA}...${HEAD_SHA}`],
+            { encoding: 'utf8' }
+          )
+            .split('\n')
+            .map((f) => f.trim())
+            .filter(Boolean);
+
+          const diffRaw = execFileSync(
+            'git',
+            ['diff', '--unified=3', `${BASE_SHA}...${HEAD_SHA}`],
+            { encoding: 'utf8', maxBuffer: 5 * 1024 * 1024 }
+          );
+          const diffSample = diffRaw.slice(0, 18000);
+
+          // Risk area detection
+          const riskAreas = [];
+          if (changedFiles.some((f) => f.startsWith('api/') || f === 'server.ts')) {
+            riskAreas.push('Backend / AI API (`api/`, `server.ts`) — cek validasi input & penanganan error.');
+          }
+          if (changedFiles.some((f) => f.startsWith('src/data/'))) {
+            riskAreas.push('Portfolio Data (`src/data/`) — pastikan NDA & sinkronisasi ke `api/chat.ts` / `server.ts`.');
+          }
+          if (changedFiles.some((f) => f.startsWith('.github/') || f.startsWith('scripts/'))) {
+            riskAreas.push('CI/CD & SDLC Automation (`.github/`, `scripts/`) — cek permissions minimal & security.');
+          }
+          if (changedFiles.some((f) => f.startsWith('src/components/'))) {
+            riskAreas.push('UI Components (`src/components/`) — cek responsivitas 375px/1440px, light/dark mode, dan animasi GPU.');
+          }
+
+          let reviewBody = '';
+          let modeLabel = 'Deterministic Static Review';
+
+          if (GEMINI_API_KEY) {
+            const prompt = [
+              'You are a Principal Cloud Architect and Senior Code Reviewer performing an automated SDLC Pull Request review for herifauzan/portfolio (React 19, Vite 6, Tailwind v4, Express, Vercel Serverless, Gemini AI).',
+              'Write a concise, actionable review in Bahasa Indonesia covering:',
+              '1. Ringkasan perubahan',
+              '2. Temuan kritis / risiko bug atau keamanan (jika ada)',
+              '3. Kepatuhan NDA & akurasi kredensial (ITB S.T., Universitas Bakrie M.M., 13 sertifikasi tanpa TOGAF, tidak ada nama klien asli)',
+              '4. Kualitas UI/responsivitas/animasi (tanpa transition-all, tanpa font-extrabold/black, aman light/dark)',
+              '5. Rekomendasi keputusan: APPROVE / REQUEST CHANGES / COMMENT',
+              '',
+              `PR Title: ${PR_TITLE}`,
+              `PR Description:\n${PR_BODY || '(kosong)'}`,
+              `Changed Files (${changedFiles.length}):\n${changedFiles.join('\n')}`,
+              '',
+              `Git Diff (truncated if >18KB):\n${diffSample}`
+            ].join('\n');
+
+            try {
+              const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`,
+                {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'x-goog-api-key': GEMINI_API_KEY
+                  },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.2 }
+                  })
+                }
+              );
+
+              if (res.ok) {
+                const json = await res.json();
+                const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                  reviewBody = text;
+                  modeLabel = 'Gemini 2.5 Flash AI Review';
+                }
+              } else {
+                console.warn(`Gemini API returned ${res.status}`);
+              }
+            } catch (err) {
+              console.warn('Gemini API call failed, falling back to static review:', err.message);
+            }
+          }
+
+          if (!reviewBody) {
+            const fileList = changedFiles.slice(0, 20).map((f) => `- \`${f}\``).join('\n');
+            const riskList = riskAreas.length
+              ? riskAreas.map((r) => `- ${r}`).join('\n')
+              : '- Tidak ada area risiko tinggi terdeteksi.';
+
+            reviewBody = [
+              `### Ringkasan File Berubah (${changedFiles.length})`,
+              fileList || '- (tidak ada perubahan file)',
+              '',
+              '### Area Fokus Review',
+              riskList,
+              '',
+              '### Checklist SDLC',
+              '- Pastikan job **CI Quality Gate** dan **Conventional PR Title Check** hijau sebelum merge.',
+              '- Verifikasi tampilan di mobile (`375px`) dan desktop (`1440px`) serta mode terang/gelap bila mengubah UI.',
+              '',
+              '> **Tips:** Tambahkan secret `GEMINI_API_KEY` di *Settings → Secrets and variables → Actions* untuk mengaktifkan review kode mendalam berbasis Gemini 2.5 Flash secara otomatis.'
+            ].join('\n');
+          }
+
+          const commentBody = [
+            marker,
+            `## Automated SDLC PR Review (${modeLabel})`,
+            '',
+            reviewBody
+          ].join('\n');
+
+          const headers = {
+            Authorization: `Bearer ${GITHUB_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28'
+          };
+
+          const existingRes = await fetch(
+            `https://api.github.com/repos/${REPO}/issues/${PR_NUMBER}/comments`,
+            { headers }
+          );
+          const existingComments = existingRes.ok ? await existingRes.json() : [];
+          const previous = Array.isArray(existingComments)
+            ? existingComments.find((c) => typeof c.body === 'string' && c.body.includes(marker))
+            : null;
+
+          if (previous) {
+            await fetch(`https://api.github.com/repos/${REPO}/issues/comments/${previous.id}`, {
+              method: 'PATCH',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ body: commentBody })
+            });
+            console.log(`Updated existing review comment #${previous.id}`);
+          } else {
+            await fetch(`https://api.github.com/repos/${REPO}/issues/${PR_NUMBER}/comments`, {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ body: commentBody })
+            });
+            console.log('Posted new AI SDLC review comment');
+          }
+          EOF

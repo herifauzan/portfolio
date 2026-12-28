@@ -1,0 +1,36 @@
+name: Content & Credential Update
+description: Perbarui data proyek, pengalaman, pendidikan, sertifikasi, atau knowledge base AI.
+title: "chore(content): "
+labels: ["content", "sdlc:plan", "needs-triage"]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Bagian Konten
+      options:
+        - Proyek / Studi Kasus
+        - Pengalaman Kerja
+        - Sertifikasi
+        - Pendidikan / Penghargaan
+        - Publikasi / Buku
+        - Knowledge Base Chatbot AI
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Rincian Pembaruan
+      description: Cantumkan data dalam Bahasa Indonesia dan Bahasa Inggris jika memungkinkan.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sync_checks
+    attributes:
+      label: Checklist Sinkronisasi & NDA
+      options:
+        - label: Nama klien sudah disamarkan sesuai NDA (hanya deskripsi sektor/industri)
+          required: true
+        - label: Data telah terverifikasi akurat (tidak menambahkan sertifikasi atau institusi yang tidak dimiliki)
+          required: true
+        - label: Sinkronisasi akan dilakukan ke `src/data/portfolioData.ts`, `api/chat.ts`, `server.ts`, dan UI terkait
+          required: true

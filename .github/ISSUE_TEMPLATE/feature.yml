@@ -1,0 +1,52 @@
+name: Feature / Enhancement
+description: Usulkan fitur baru atau peningkatan UI/UX sesuai alur AI SDLC.
+title: "feat: "
+labels: ["enhancement", "sdlc:plan", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Latar Belakang & Masalah
+      description: Jelaskan kebutuhan pengguna atau peluang perbaikan.
+      placeholder: Apa masalah yang ingin diselesaikan?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solusi yang Diusulkan
+      description: Jelaskan fitur atau perubahan perilaku yang diharapkan.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist terukur yang harus lolos sebelum PR di-merge.
+      value: |
+        - [ ] Fungsi berjalan di mobile (375px) dan desktop (1440px)
+        - [ ] Terbaca dengan baik di light mode dan dark mode
+        - [ ] `npm run verify` lolos tanpa error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area Terdampak
+      multiple: true
+      options:
+        - Frontend UI/UX
+        - Backend / AI Chatbot (api/chat.ts, server.ts)
+        - Portfolio Data (src/data/portfolioData.ts)
+        - CI/CD & DevOps
+    validations:
+      required: true
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Kepatuhan SDLC & NDA
+      options:
+        - label: Tidak menyertakan nama resmi klien yang melanggar NDA
+          required: true
+        - label: Tidak memuat secret, API key, atau data pribadi sensitif
+          required: true

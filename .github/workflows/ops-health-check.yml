@@ -1,0 +1,82 @@
+name: Production Health Check
+
+on:
+  schedule:
+    # Runs every Monday at 08:00 WIB (01:00 UTC)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  health-check:
+    name: Verify Live Production Deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PROD_URL: https://herifauzan-portfolio.vercel.app
+    steps:
+      - name: Check homepage and API endpoint health
+        id: check
+        run: |
+          STATUS_HOME=$(curl -sS -o /tmp/home.html -w "%{http_code}" --max-time 20 "$PROD_URL/")
+          echo "Homepage HTTP status: $STATUS_HOME"
+
+          STATUS_API=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$PROD_URL/api/chat")
+          echo "API GET /api/chat HTTP status: $STATUS_API (expected 405 Method Not Allowed)"
+
+          echo "home_status=$STATUS_HOME" >> "$GITHUB_OUTPUT"
+          echo "api_status=$STATUS_API" >> "$GITHUB_OUTPUT"
+
+          if [ "$STATUS_HOME" -ne 200 ]; then
+            echo "error_msg=Homepage returned HTTP $STATUS_HOME" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          if ! grep -qi "Heri Fauzan" /tmp/home.html; then
+            echo "error_msg=Homepage content check failed (missing expected portfolio title)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          if [ "$STATUS_API" -ne 405 ]; then
+            echo "error_msg=/api/chat GET returned HTTP $STATUS_API (expected 405)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          echo "Production health check passed."
+
+      - name: Open alert issue on failure
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HOME_STATUS: ${{ steps.check.outputs.home_status }}
+          API_STATUS: ${{ steps.check.outputs.api_status }}
+          ERR_MSG: ${{ steps.check.outputs.error_msg }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node --input-type=module <<'EOF'
+          const { GITHUB_TOKEN, REPO, HOME_STATUS, API_STATUS, ERR_MSG, RUN_URL } = process.env;
+          const headers = {
+            Authorization: `Bearer ${GITHUB_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'Content-Type': 'application/json'
+          };
+          await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              title: `ops(alert): production health check failed (${ERR_MSG || 'unknown error'})`,
+              labels: ['bug', 'area:devops'],
+              body: [
+                '### Production Health Check Failed',
+                `- **Homepage Status:** \`${HOME_STATUS || 'N/A'}\``,
+                `- **API Status:** \`${API_STATUS || 'N/A'}\``,
+                `- **Error:** ${ERR_MSG || 'See workflow logs'}`,
+                `- **Workflow Run:** ${RUN_URL}`
+              ].join('\n')
+            })
+          });
+          EOF

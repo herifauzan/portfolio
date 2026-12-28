@@ -1,0 +1,14 @@
+# Default owner for the entire repository
+* @herifauzan
+
+# Backend & AI knowledge base (security and accuracy critical)
+/api/ @herifauzan
+/server.ts @herifauzan
+
+# Portfolio data & NDA-governed content
+/src/data/ @herifauzan
+
+# CI/CD, governance, and AI SDLC automation
+/.github/ @herifauzan
+/scripts/ @herifauzan
+/docs/adr/ @herifauzan

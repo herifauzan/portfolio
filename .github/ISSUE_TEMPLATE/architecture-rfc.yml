@@ -1,0 +1,26 @@
+name: Architecture RFC / Design
+description: Usulkan keputusan arsitektur atau perubahan struktural sebelum implementasi.
+title: "docs(adr): "
+labels: ["architecture", "sdlc:design", "needs-triage"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Konteks & Tujuan
+      description: Mengapa perubahan arsitektur ini diperlukan?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Opsi Desain & Trade-off
+      description: Bandingkan minimal 2 alternatif (biaya, kompleksitas, performa, keamanan).
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Rekomendasi & Rencana ADR
+      description: Keputusan yang diusulkan untuk dicatat di `docs/adr/`.
+    validations:
+      required: true
