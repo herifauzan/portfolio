@@ -106,9 +106,16 @@ jobs:
               `Git Diff (truncated if >18KB):\n${diffSample}`
             ].join('\n');
 
-            try {
+            const candidateModels = [
+              'gemini-3.5-flash',
+              'gemini-3.8-flash',
+              'gemini-3.5-flash-lite',
+              'gemini-2.5-flash'
+            ];
+
+            async function callGemini(model) {
               const res = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`,
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
                 {
                   method: 'POST',
                   headers: {
@@ -121,16 +128,52 @@ jobs:
                   })
                 }
               );
-
               if (res.ok) {
                 const json = await res.json();
-                const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                return json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+              }
+              const errBody = await res.text().catch(() => '');
+              console.warn(`Gemini ${model} returned ${res.status}: ${errBody.slice(0, 200)}`);
+              return null;
+            }
+
+            try {
+              for (const model of candidateModels) {
+                const text = await callGemini(model);
                 if (text) {
                   reviewBody = text;
-                  modeLabel = 'Gemini 2.5 Flash AI Review';
+                  modeLabel = `Gemini AI Review (\`${model}\`)`;
+                  break;
                 }
-              } else {
-                console.warn(`Gemini API returned ${res.status}`);
+              }
+
+              // Fallback: discover any active flash model supported by this API key
+              if (!reviewBody) {
+                const listRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+                  headers: { 'x-goog-api-key': GEMINI_API_KEY }
+                });
+                if (listRes.ok) {
+                  const listJson = await listRes.json();
+                  const discovered = (listJson.models || [])
+                    .filter((m) =>
+                      Array.isArray(m.supportedGenerationMethods) &&
+                      m.supportedGenerationMethods.includes('generateContent') &&
+                      /flash/i.test(m.name) &&
+                      !/image|audio|tts|live|embedding|exp/i.test(m.name)
+                    )
+                    .map((m) => m.name.replace(/^models\//, ''));
+                  console.log('Discovered Flash models:', discovered.slice(0, 10).join(', '));
+                  for (const model of discovered.slice(0, 3)) {
+                    const text = await callGemini(model);
+                    if (text) {
+                      reviewBody = text;
+                      modeLabel = `Gemini AI Review (\`${model}\`)`;
+                      break;
+                    }
+                  }
+                } else {
+                  console.warn(`Gemini listModels returned ${listRes.status}`);
+                }
               }
             } catch (err) {
               console.warn('Gemini API call failed, falling back to static review:', err.message);
