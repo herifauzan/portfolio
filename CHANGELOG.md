@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2](https://github.com/herifauzan/portfolio/compare/v0.1.1...v0.1.2) (2026-12-28)
+
+
+### CI/CD & AI SDLC
+
+* **deps:** bump actions/checkout from 4 to 7 ([#3](https://github.com/herifauzan/portfolio/issues/3)) ([94e545a](https://github.com/herifauzan/portfolio/commit/94e545a81f58f4e03a7afff0470967825b68406c))
+* **deps:** bump actions/setup-node from 4 to 7 ([#2](https://github.com/herifauzan/portfolio/issues/2)) ([d04d71e](https://github.com/herifauzan/portfolio/commit/d04d71e82559e18cfe756b1b95e0c26f23126c1f))
+* **deps:** bump googleapis/release-please-action from 4 to 5 ([#4](https://github.com/herifauzan/portfolio/issues/4)) ([d05767b](https://github.com/herifauzan/portfolio/commit/d05767b2521ef354fbf9bf9031a7101195633580))
+
 ## [0.1.1](https://github.com/herifauzan/portfolio/compare/v0.1.0...v0.1.1) (2026-12-28)
 
 
